@@ -39,6 +39,11 @@ export const LISTS = {
     label: 'title', blank: () => ({ title: '', text: '' }), row: (s) => ({ sub: s.text }),
     Form: ({ o, set }) => <><Text label="Titre" maxLength="80" value={o.title} onChange={(v) => set({ title: v })} /><Area label="Texte" maxLength="400" value={o.text} onChange={(v) => set({ text: v })} /></>,
   },
+  conseils: {
+    key: 'advice', title: 'Conseils', add: 'Ajouter un conseil', intro: 'La rubrique « Bien choisir votre matériel » de la page d’accueil. Ces textes aident aussi Google à comprendre le site.',
+    label: 'title', blank: () => ({ title: '', text: '' }), row: (s) => ({ sub: s.text }),
+    Form: ({ o, set }) => <><Text label="Titre" maxLength="120" value={o.title} onChange={(v) => set({ title: v })} /><Area label="Texte" rows={8} maxLength="1500" value={o.text} onChange={(v) => set({ text: v })} /></>,
+  },
   informations: {
     key: 'pages', title: 'Informations', add: 'Ajouter un lien', intro: 'Les liens du bas de page : conditions de vente, livraison, leasing…',
     label: 'title', blank: () => ({ title: '', url: '' }), row: (p) => ({ sub: p.url }),
@@ -51,11 +56,11 @@ export default function List({ section, filter }) {
   const { key, title, add, intro, blank, filters = {}, row, Form, grid, first, label = 'name' } = LISTS[section];
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(-1);
-  const all = store[key];
+  const all = store[key] ?? [];
   const words = plain(query).split(/\s+/).filter(Boolean);
   const shown = all.map((o, i) => [o, i]).filter(([o]) => (!filters[filter] || filters[filter][1](o, store)) && words.every((w) => plain(`${o[label]} ${row(o, store).sub || ''}`).includes(w)));
   const partial = shown.length !== all.length;
-  const change = (fn) => update(key, fn);
+  const change = (fn) => update(key, (l = []) => fn(l));
   const insert = (o) => { change((l) => (first ? [o, ...l] : [...l, o])); setOpen(first ? 0 : all.length); };
   const close = () => { if (!all[open][label].trim()) change((l) => l.filter((_, i) => i !== open)); setOpen(-1); };
   const remove = () => {

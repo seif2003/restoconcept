@@ -7,14 +7,15 @@ export const Icon = ({ id, className = 'ico' }) => <svg className={className} ar
 // Pages are light enough to load on click; preloading every link would fetch dozens of them.
 export const A = (props) => <Link prefetch={false} {...props} />;
 
-export function Picture({ item, alt = '', first = false, big = false }) {
+export function Picture({ item, alt = '', first = false, big = false, ...rest }) {
   if (!item.image) return <Icon className="drawing" id="autre" />;
-  return <img src={big ? item.image : small(item.image)} alt={alt} width="800" height="600" fetchPriority={first ? 'high' : undefined} loading={first ? undefined : 'lazy'} />;
+  return <img src={big ? item.image : small(item.image)} alt={alt} width="800" height="600" fetchPriority={first ? 'high' : undefined} loading={first ? undefined : 'lazy'} {...rest} />;
 }
 
 export const CatLinks = ({ categories }) => categories.map((c) => <A key={c.id} href={catUrl(c)}>{c.name}</A>);
 
-export const Tile = ({ category: c }) => <A href={catUrl(c)}><span className="photo"><Picture item={c} /></span><span><strong>{c.name}</strong></span></A>;
+// The name follows the picture, so a screen reader skips the description meant for image search.
+export const Tile = ({ category: c }) => <A href={catUrl(c)}><span className="photo"><Picture item={c} alt={c.name} aria-hidden /></span><span><strong>{c.name}</strong></span></A>;
 
 export const Crumbs = ({ items }) => (
   <nav className="wrap crumbs" aria-label="Fil d’Ariane"><ol>
@@ -23,6 +24,7 @@ export const Crumbs = ({ items }) => (
 );
 
 // Keeps a French colon or question mark on the line of the word before it.
-export const PageHead = ({ title, text }) => <header className="wrap page-head"><h1>{title.replace(/ ([:;?!])/g, '\u00a0$1')}</h1>{text && <p>{text}</p>}</header>;
+export const glue = (s) => s.replace(/ ([:;?!])/g, '\u00a0$1');
+export const PageHead = ({ title, text }) => <header className="wrap page-head"><h1>{glue(title)}</h1>{text && <p>{text}</p>}</header>;
 
 export const JsonLd = ({ data }) => data.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c') }} />;

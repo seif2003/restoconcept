@@ -40,7 +40,7 @@ export function Header() {
       <div className="util"><div className="wrap"><span id="slogan">{site.slogan || 'Matériel de cuisine professionnelle'}</span><div className="util-right"><div className="contact"><Phone /><Mail className="mail" /></div>
         {agencies.length > 1 && <Pick id="agency-list" label="Agence" value={agencyIndex} options={agencies.map((a, i) => ({ value: i, name: a.name, flag: flag(a) }))} onChange={chooseAgency} />}<Language /></div></div></div>
       <div className="top">
-        <A className="brand notranslate" href="/"><img id="logo" src={site.logo || '/img/logo.svg'} alt="" width="136" height="52" /><span className={site.logo ? 'sr' : ''}>{site.brand}</span></A>
+        <A className="brand notranslate" href="/"><img id="logo" src={site.logo || '/img/logo.svg'} alt={site.logo ? site.brand : ''} width="136" height="52" />{!site.logo && <span>{site.brand}</span>}</A>
         <Form id="search" role="search" action={SEARCH} prefetch={false}>
           <label className="sr" htmlFor="q">Chercher un équipement</label><input id="q" name="q" type="search" ref={field} maxLength="80" placeholder="Four, pétrin, marque, référence…" autoComplete="off" /><button aria-label="Chercher"><Icon id="go" /></button></Form>
         <button className="btn" onClick={() => openList()}><Icon id="liste" />Ma liste <span id="count" className="notranslate" translate="no">{cart.reduce((n, l) => n + l.qty, 0)}</span></button>

@@ -57,6 +57,12 @@ test('search engines get full pages, old addresses and no test domain', async ()
   }
 });
 
+test('home page has its advice text and describes every picture', async () => {
+  const html = await (await get('/')).text();
+  for (const a of seed.advice) assert.ok(html.replaceAll('\u00a0', ' ').includes(a.title), a.title);
+  assert.doesNotMatch(html, /<img[^>]* alt=""/);
+});
+
 test('catalogue search, filters and order', async () => {
   const ask = async (q) => (await get(`/api/products?${new URLSearchParams(q)}`)).json();
   assert.deepEqual((await ask({ q: dakar.ref })).items[0].id, dakar.id);

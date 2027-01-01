@@ -13,7 +13,7 @@ export function Kit() {
   return (
     <section className="kit" aria-labelledby="kit-title"><div className="wrap">
       <div className="kit-head"><h2 id="kit-title">Vous ouvrez…</h2><div id="sectors">{kits.map((s, i) => <button key={s.name} aria-pressed={i === at} onClick={() => setAt(i)}>{s.name}</button>)}</div></div>
-      <div id="kit-items">{items.map((p) => <A key={p.id} href={productUrl(p)}><Picture item={p} alt="" /><strong>{p.name}</strong><span>{price(p, site)}</span></A>)}</div>
+      <div id="kit-items">{items.map((p) => <A key={p.id} href={productUrl(p)}><Picture item={p} alt={p.name} aria-hidden /><strong>{p.name}</strong><span>{price(p, site)}</span></A>)}</div>
       <div className="kit-foot"><p role="status">{count(items.length)} pour démarrer. Ajustez ensuite votre liste.</p><button className="btn" onClick={() => { addAll(items); openList(); }}>Tout ajouter à ma liste</button></div>
     </div></section>
   );

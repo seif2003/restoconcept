@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { Icon } from './ui';
 
-const Flag = ({ code }) => (code ? <img src={`/img/flags/${code}.webp`} alt="" width="24" height="16" /> : <Icon id="globe" />);
+const Flag = ({ code }) => (code ? <i className="flag" style={{ backgroundImage: `url(/img/flags/${code}.webp)` }} /> : <Icon id="globe" />);
 
 export default function Pick({ id, label, value, options, onChange }) {
   const button = useRef();

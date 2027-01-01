@@ -7,7 +7,7 @@ export default function Agencies() {
   const { site, agencies, agencyIndex, chooseAgency } = useShop();
   return (
     <div className="map-card">
-      <div id="map" hidden={!agencies.some(onMap)}><img src="/img/carte.svg" alt="" width="910" height="727" loading="lazy" />
+      <div id="map" hidden={!agencies.some(onMap)}><img src="/img/carte.svg" alt={`Carte des agences ${site.brand}`} width="910" height="727" loading="lazy" />
         {/* Labels go left where the right side is crowded or is the map's edge. */}
         {agencies.map((a, i) => onMap(a) && <button key={a.name} className={`pin ${(a.lng > -12 && a.lng < 3) || a.lng > 30 ? 'left' : ''}`} style={place(a)} aria-pressed={i === agencyIndex} onClick={() => chooseAgency(i)}><span>{a.name}</span></button>)}
       </div>

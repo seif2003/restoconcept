@@ -4302,5 +4302,31 @@
    "position": 0
   }
  ],
- "quotes": []
+ "quotes": [],
+ "advice": [
+  {
+   "title": "Un matériel adapté à votre métier",
+   "text": "Une boulangerie, une pizzeria, un snack et un restaurant n’ont pas les mêmes besoins. Commencez par votre carte et le nombre de couverts ou de pièces à produire par jour : ils déterminent la capacité du four, du pétrin, de la friteuse ou de l’armoire froide. Nos rayons suivent cette logique, de la boulangerie-pâtisserie à la boucherie, de la cuisson à la buanderie, pour composer votre cuisine professionnelle poste par poste."
+  },
+  {
+   "title": "Gaz ou électricité : vérifiez avant de commander",
+   "text": "Avant de choisir un appareil de cuisson ou un lave-vaisselle professionnel, relevez la puissance disponible dans votre local et le type d’alimentation : gaz, électricité monophasée ou triphasée. Mesurez aussi l’emplacement, les portes et les couloirs par lesquels le matériel doit passer. Comparez ensuite ces mesures aux caractéristiques indiquées sur nos fiches produits, ou demandez conseil à nos équipes."
+  },
+  {
+   "title": "Une installation dans les règles",
+   "text": "Nous vous conseillons de faire intervenir notre équipe technique ou un technicien professionnel de votre choix pour toute mise en service. Si vous travaillez avec votre propre technicien, une personne de notre équipe peut l’assister sur rendez-vous, par téléphone ou en vidéo sur WhatsApp, pour éviter une erreur de raccordement qui abîmerait le matériel."
+  },
+  {
+   "title": "Livraison en France et à l’international",
+   "text": "Nous expédions votre équipement en France et dans le monde entier, y compris par conteneur maritime. Vous pouvez aussi retirer votre commande à notre dépôt de Morangis, en Essonne. Le jour de la livraison, prévoyez de l’aide pour les appareils lourds et contrôlez les colis devant le transporteur : toute anomalie doit être notée sur son bon le jour même."
+  },
+  {
+   "title": "Un service après-vente pour le chaud, le froid et la ventilation",
+   "text": "Notre service technique intervient sur tous les types de matériel de restauration, sous garantie ou non. Pour une prise en charge rapide, préparez votre numéro de commande, le nom de l’appareil, une description de la panne et quelques photos. Un responsable vous recontacte pour organiser l’intervention."
+  },
+  {
+   "title": "Leasing, occasion et reprise : maîtrisez votre budget",
+   "text": "Le leasing permet d’étaler le coût de votre équipement : votre devis est transmis à la banque ou à la société de leasing, et votre conseiller suit le dossier avec vous. Le matériel d’occasion est une autre façon de démarrer à moindre coût. Et si vous renouvelez votre cuisine, nous étudions la reprise ou le dépôt-vente de vos anciens appareils à partir de photos et de leur plaque signalétique."
+  }
+ ]
 }

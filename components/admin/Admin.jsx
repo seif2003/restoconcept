@@ -13,7 +13,7 @@ import { isNews } from '@/lib/stats';
 const MENU = [
   ['', [['accueil', 'Tableau de bord', 'house'], ['demandes', 'Demandes', 'inbox']]],
   ['Catalogue', [['produits', 'Produits', 'package'], ['categories', 'Catégories', 'layout-grid'], ['marques', 'Marques', 'award'], ['metiers', 'Métiers', 'store']]],
-  ['Site', [['site', 'Identité et accueil', 'palette'], ['agences', 'Agences', 'map-pin'], ['services', 'Services', 'wrench'], ['informations', 'Informations', 'link']]],
+  ['Site', [['site', 'Identité et accueil', 'palette'], ['agences', 'Agences', 'map-pin'], ['services', 'Services', 'wrench'], ['conseils', 'Conseils', 'pencil'], ['informations', 'Informations', 'link']]],
   ['Conseil', [['assistant', 'Assistant IA', 'bot']]],
 ];
 
