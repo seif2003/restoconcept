@@ -19,7 +19,7 @@ function AddFromChat({ product: p, leave }) {
   const { cart, add } = useShop();
   const n = cart.filter((l) => l.id === p.id).reduce((sum, l) => sum + l.qty, 0);
   if (p.opts) return <A className="btn small" href={productUrl(p)} onClick={leave} aria-label={`Choisir les options de ${p.name}`}>Choisir les options</A>;
-  return <button className="btn small" onClick={() => add(p)} aria-label={`Ajouter ${p.name} à ma liste`}>{n ? `Ajouté (${n})` : 'Ajouter à ma liste'}</button>;
+  return <button className="btn small" onClick={() => add(p)} aria-label={`Ajouter ${p.name} à ma liste`}><span key={n}>{n ? `Ajouté (${n})` : 'Ajouter à ma liste'}</span></button>;
 }
 
 // One conversation: messages, sending, errors. The back office uses it to try unsaved settings.
@@ -41,7 +41,7 @@ export function TalkLog({ bot, state, render }) {
   const { talk, busy, failed, ask } = state;
   useEffect(() => { log.current.scrollTop = log.current.scrollHeight; }, [talk, busy, failed]);
   return (
-    <div id="chat-log" role="log" ref={log}>
+    <div id="chat-log" className="notranslate" translate="no" role="log" ref={log}>
       {bot.welcome && <div className="msg bot">{bot.welcome}</div>}
       {!talk.length && !busy && <div className="asks">{bot.suggestions.filter(Boolean).map((s) => <button key={s} onClick={() => ask(s)}>{s}</button>)}</div>}
       {talk.map((m, i) => <div key={i} className={`msg ${m.role === 'user' ? 'user' : 'bot'}`}>{m.role === 'user' ? m.content : readable(m.content)}{m.products?.length > 0 && <div className="chat-products">{m.products.map(render)}</div>}</div>)}

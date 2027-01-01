@@ -91,14 +91,14 @@ function QuoteList({ message, close }) {
         <span><A href={productUrl(l)}>{l.name}</A>{l.options.map((o) => <small key={`${o.g}.${o.i}`}>+ {o.name}</small>)}{l.price != null && <small><b>{money(linePrice(l) * l.qty, site)} HT</b></small>}</span>
         <input type="number" min="1" max="999" key={l.qty} defaultValue={l.qty} onBlur={(e) => setQty(l.key, e.target.value)} aria-label={`Quantité, ${l.name}`} />
         <button className="icon" onClick={() => remove(l.key)} aria-label={`Retirer ${l.name}`}>×</button></div>)}
-        {cart.length > 0 && total > 0 && <p className="total">Total indicatif : <strong>{money(total, site)} HT</strong>{partial && <small>Certains prix restent à confirmer dans le devis.</small>}</p>}
+        {cart.length > 0 && total > 0 && <p className="total">Total indicatif : <strong key={total}>{money(total, site)} HT</strong>{partial && <small>Certains prix restent à confirmer dans le devis.</small>}</p>}
         {!cart.length && <p>Votre liste est vide. Ajoutez du matériel, ou décrivez simplement votre projet ci-dessous.</p>}</div>
       <form id="quote" onSubmit={send}>
         <label>Nom ou établissement<input name="name" required maxLength="100" autoComplete="name" /></label>
         <label>Téléphone<input name="phone" type="tel" maxLength="40" autoComplete="tel" /></label>
         <label>E-mail<input name="email" type="email" maxLength="120" autoComplete="email" /></label>
         <label>Votre projet<textarea name="message" rows="3" maxLength="2000" defaultValue={message} placeholder="Nombre de couverts, place disponible, gaz ou électrique…" /></label>
-        <p className="form-status" role="status">{status}</p>
+        <p className="form-status" role="status"><span key={status}>{status}</span></p>
         <button className="btn" disabled={busy}>Envoyer la demande</button>
       </form>
     </div></dialog>

@@ -37,9 +37,9 @@ export default function Buy({ product: p }) {
               <b>{o.fixed && <small>Inclus d’office</small>}{o.price != null && `+ ${money(o.price, site)}`}</b>
             </label>))}
         </fieldset>))}
-      {p.options.length > 0 && p.price != null && <p className="total" aria-live="polite">Total estimé : <strong>{money(total, site)} HT</strong></p>}
+      {p.options.length > 0 && p.price != null && <p className="total" aria-live="polite">Total estimé : <strong key={total}>{money(total, site)} HT</strong></p>}
       <div className="product-add"><label>Quantité<input name="qty" type="number" min="1" max="999" defaultValue="1" required /></label><button className="btn">Ajouter à ma liste</button></div>
-      <p className="form-status" role="status">{note}{note.startsWith('Ajouté') && <button type="button" className="link" onClick={() => openList()}>Voir ma liste</button>}</p>
+      <p className="form-status" role="status"><span key={note}>{note}</span>{note.startsWith('Ajouté') && <button type="button" className="link" onClick={() => openList()}>Voir ma liste</button>}</p>
       {chatbot.enabled && <button type="button" className="link" onClick={() => askChat(`Le produit « ${p.name} »${p.ref ? ` (réf. ${p.ref})` : ''} convient-il à mon établissement ?`)}>Ce modèle me convient-il ? Demander conseil</button>}
     </form>
   );

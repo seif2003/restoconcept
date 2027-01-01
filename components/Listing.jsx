@@ -14,7 +14,7 @@ export function Card({ product: p }) {
       <small>{label(p)}</small>
       <h3><A href={productUrl(p)}>{p.name}</A></h3>
       <div className="buy"><span>{price(p, site)}{off > 0 && <s>{money(p.public_price, site)}</s>}</span>
-        {p.opts ? <A className="btn small" href={productUrl(p)} aria-label={`Choisir les options de ${p.name}`}>Options</A> : <button className="btn small" onClick={() => add(p)} aria-label={`Ajouter ${p.name} à ma liste`}>{inList ? `Ajouté (${inList})` : 'Ajouter'}</button>}</div>
+        {p.opts ? <A className="btn small" href={productUrl(p)} aria-label={`Choisir les options de ${p.name}`}>Options</A> : <button className="btn small" onClick={() => add(p)} aria-label={`Ajouter ${p.name} à ma liste`}><span key={inList}>{inList ? `Ajouté (${inList})` : 'Ajouter'}</span></button>}</div>
     </article>
   );
 }
@@ -54,7 +54,7 @@ export default function Listing({ first, base, page = 1, path, sort: usual = 'pr
   if (!first.total) return <section className="wrap block" id="catalogue"><div className="empty"><p>{q ? `Aucun produit ne correspond à « ${q} ». Essayez un autre mot, ou décrivez votre besoin.` : 'Ce rayon se traite sur demande. Décrivez votre besoin, nous revenons vers vous.'}</p><Want className="btn" value={want || q}>Demander un devis</Want></div></section>;
   return (
     <section className="wrap block listing" id="catalogue" aria-labelledby="results-title" ref={top}>
-      <div className="results-head"><h2 id="results-title">{title}</h2><p role="status">{count(data.total)}</p>
+      <div className="results-head"><h2 id="results-title">{title}</h2><p role="status"><span key={data.total}>{count(data.total)}</span></p>
         <label className="sort"><span>Trier par</span><select value={filters.tri || (q ? '' : usual)} onChange={(e) => change({ tri: e.target.value === usual && !q ? '' : e.target.value })}>{q && <option value="">Pertinence</option>}{SORTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
         {shownFilters && <button className="btn filters-open" aria-expanded={open} onClick={() => setOpen(!open)}>Filtrer</button>}</div>
       <div className={shownFilters ? 'with-filters' : ''}>

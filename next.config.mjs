@@ -10,8 +10,8 @@ export default {
       { source: '/:path*', headers: [
         { key: 'x-content-type-options', value: 'nosniff' },
         { key: 'referrer-policy', value: 'strict-origin-when-cross-origin' },
-        // Next.js starts pages with small inline scripts, hence 'unsafe-inline'; scripts from other sites stay blocked.
-        { key: 'content-security-policy', value: `default-src 'self'; script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'` },
+        // Next.js starts pages with small inline scripts, hence 'unsafe-inline'. Google Translate is the only other site allowed.
+        { key: 'content-security-policy', value: `default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com${dev ? " 'unsafe-eval'" : ''}; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; img-src 'self' https: data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'` },
       ] },
       // Any address but the real one (localhost, *.vercel.app) stays out of search results.
       { source: '/:path*', missing: [{ type: 'host', value: host.replaceAll('.', '\\.') }], headers: [{ key: 'x-robots-tag', value: 'noindex' }] },

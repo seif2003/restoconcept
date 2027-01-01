@@ -5,19 +5,20 @@ import { Kit, Tiles } from '@/components/Home';
 import { Card } from '@/components/Listing';
 import { A, Icon, JsonLd, Picture } from '@/components/ui';
 import { homeMeta, meta, organisation, website } from '@/lib/seo';
-import { BRANDS, price, productUrl, SEARCH } from '@/lib/shop';
+import { BRANDS, catUrl, price, productUrl, SEARCH } from '@/lib/shop';
 import { findProducts, getStore } from '@/lib/store';
 
 export async function generateMetadata() { const { site } = await getStore(); return meta(site, homeMeta(site)); }
 
 export default async function Home() {
-  const [{ site, services, brands, agencies, chosen }, deals] = await Promise.all([getStore(), findProducts({ sort: 'promo', size: 10 })]);
+  const [{ site, categories, services, brands, agencies, chosen }, deals] = await Promise.all([getStore(), findProducts({ sort: 'promo', size: 10 })]);
+  const freight = categories.find((c) => c.id === 'maritime');
   const lead = chosen[site.featured] || deals.items[8];
   const spot = chosen[site.spotlight] || deals.items[9];
   return <>
     <JsonLd data={[organisation(site), website(site)]} />
     <section className="wrap bento">
-      <div className="lead"><div className="lead-text"><h1>{site.tagline}</h1><p>{site.intro}</p><A className="btn" href={SEARCH}>Voir le matériel</A></div>
+      <div className="lead"><div className="lead-text"><h1>{site.tagline}</h1><p>{site.intro}</p><div className="lead-actions"><A className="btn" href={SEARCH}>Voir le matériel</A>{freight && <A className="btn line-btn" href={catUrl(freight)}><Icon id="s4" />{freight.name}</A>}</div></div>
         {lead && <div id="lead-photo"><Picture item={lead} alt={lead.name} first big /><A href={productUrl(lead)}><strong>{lead.name}</strong>{price(lead, site)}</A></div>}</div>
       <QuoteButton className="cell advice"><img src="/img/hero.webp" srcSet="/img/hero-s.webp 480w, /img/hero.webp 960w" sizes="(max-width: 860px) 50vw, 390px" alt="" width="960" height="640" /><span><strong>Un projet complet ?</strong>Demander un devis</span></QuoteButton>
       {spot && <div id="spot"><A className="cell" href={productUrl(spot)}><Picture item={spot} alt={spot.name} big /><span><strong>{spot.name}</strong>{price(spot, site)}</span></A></div>}
