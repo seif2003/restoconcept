@@ -6,6 +6,7 @@ import List, { LISTS } from './Lists';
 import Requests from './Requests';
 import Site from './Site';
 import { Confirm, Ctx, I } from './ui';
+import { isNews } from '@/lib/stats';
 
 const MENU = [
   ['', [['accueil', 'Tableau de bord', 'house'], ['demandes', 'Demandes', 'inbox']]],
@@ -57,7 +58,7 @@ export default function Admin() {
   }, []);
   const load = useCallback(async (onlyQuotes) => {
     const { quotes: q, hasKey: k, ...doc } = await api('GET', '/api/admin/store');
-    setQuotes(q); setHasKey(k); setLocked(false);
+    setQuotes(q); setHasKey(k); setLocked(false); setError('');
     if (!onlyQuotes) { setStore(doc); setSaved(JSON.stringify(doc)); }
   }, [api]);
 
@@ -88,13 +89,13 @@ export default function Admin() {
 
   const [section, filter = ''] = hash.split('/');
   const Page = { demandes: Requests, site: Site, assistant: Assistant }[section] || (LISTS[section] ? List : Dashboard);
-  const waiting = quotes.filter((q) => !q.done).length;
+  const waiting = quotes.filter((q) => q.status === 'nouvelle' && !isNews(q)).length;
   const at = Page === Dashboard ? 'accueil' : section;
   const value = { store, saved, quotes, setQuotes, hasKey, api, dirty, saving, save, error, update: (key, fn) => setStore((s) => ({ ...s, [key]: fn(s[key]) })), notify: (text, undo) => setNotice({ text, undo }) };
   return (
     <Ctx.Provider value={value}>
       <div className="bo shell">
-        <header className="phone-bar"><button className="ib" aria-expanded={menu} aria-controls="side" aria-label="Menu" onClick={() => setMenu(!menu)}><I id={menu ? 'x' : 'sliders-horizontal'} /></button><strong>{MENU.flatMap(([, l]) => l).find(([k]) => k === at)[1]}</strong></header>
+        <header className="phone-bar"><button className="ib" aria-expanded={menu} aria-controls="side" aria-label="Menu" onClick={() => setMenu(!menu)}><I id={menu ? 'x' : 'menu'} /></button><strong>{MENU.flatMap(([, l]) => l).find(([k]) => k === at)[1]}</strong></header>
         <nav id="side" className={`side ${menu ? 'open' : ''}`} aria-label="Rubriques">
           {store.site.logo ? <img className="side-logo" src={store.site.logo} alt={store.site.brand} /> : <strong className="side-logo">{store.site.brand}</strong>}
           {MENU.map(([group, links]) => <div key={group}>{group && <h2>{group}</h2>}{links.map(([k, name, icon]) => <a key={k} href={`#${k}`} aria-current={k === at ? 'page' : undefined}><I id={icon} />{name}{k === 'demandes' && waiting > 0 && <b>{waiting}</b>}</a>)}</div>)}

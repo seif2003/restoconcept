@@ -13,9 +13,9 @@ export const POST = route(async (req) => {
   if (!phone && !email) bad('Indiquez un téléphone ou un e-mail pour recevoir la réponse.');
   const items = list(q.items, 100).flatMap((i) => {
     const p = store.products.find((x) => x.id === i?.id);
-    return p ? [{ name: p.name, qty: Math.min(999, Math.max(1, Math.trunc(Number(i.qty)) || 1)) }] : [];
+    return p ? [{ id: p.id, name: p.name, qty: Math.min(999, Math.max(1, Math.trunc(Number(i.qty)) || 1)) }] : [];
   });
-  const quote = { id: crypto.randomUUID(), date: new Date().toISOString(), done: false, name: need(q.name, 'nom', 100), phone, email, message: str(q.message, 2000), agency: store.agencies.find((a) => a.name === q.agency)?.name ?? '', items };
+  const quote = { id: crypto.randomUUID(), date: new Date().toISOString(), status: 'nouvelle', amount: null, answered: null, demo: false, name: need(q.name, 'nom', 100), phone, email, message: str(q.message, 2000), agency: store.agencies.find((a) => a.name === q.agency)?.name ?? '', items };
   if (!items.length && !quote.message) bad('Ajoutez un produit ou décrivez votre besoin.');
   await addQuote(quote);
   return { ok: true };

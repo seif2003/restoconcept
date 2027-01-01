@@ -6,6 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { invent } from './demo.js';
+import { stats } from './lib/stats.js';
+
 const PORT = 4173;
 const base = `http://127.0.0.1:${PORT}`;
 const DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'restoconcept-'));
@@ -81,11 +84,43 @@ test('admin, quotes and private data', async () => {
   assert.equal(again.chatbot.faq.length, 1);
 
   const { id } = s.quotes[0];
-  assert.equal((await (await call('POST', '/api/admin/quote', { id, done: true }, cookie)).json()).quotes[0].done, true);
+  const follow = async (data) => (await (await call('POST', '/api/admin/quote', { id, ...data }, cookie)).json()).quotes[0];
+  const sent = await follow({ status: 'devis', amount: 1200 });
+  assert.equal(sent.amount, 1200);
+  assert.ok(sent.answered);
+  assert.equal((await follow({ status: 'gagnee' })).answered, sent.answered, 'the first answer counts');
+  assert.equal((await follow({ status: 'nouvelle' })).answered, null);
+  for (const wrong of [{ status: 'constructor' }, { amount: -1 }, { amount: 'x' }]) assert.equal((await call('POST', '/api/admin/quote', { id, ...wrong }, cookie)).status, 400);
+  assert.equal((await (await call('POST', '/api/admin/quote', { demo: 'remove' }, cookie)).json()).quotes.length, 1, 'real requests stay');
   assert.equal((await call('POST', '/api/admin/quote', { id: 'x', remove: true }, cookie)).status, 400);
 
   for (const b of s.brands.filter((b) => b.image)) assert.ok(fs.existsSync(`public${b.image}`), b.name);
   for (const p of s.products.filter((p) => p.image)) assert.ok(fs.existsSync(`public${p.image}`), p.name);
   const broken = { colour: (x) => { x.site.mainColor = 'red;}'; }, link: (x) => { x.pages[0].url = 'javascript:alert(1)'; }, position: (x) => { x.agencies[0].lat = 'north'; }, category: (x) => { x.products[0].category = 'missing'; }, image: (x) => { x.products[0].image = 'javascript:alert(1)'; }, tone: (x) => { x.chatbot.tone = 'constructor'; }, limit: (x) => { x.chatbot.dailyLimit = null; } };
   for (const [name, spoil] of Object.entries(broken)) { const copy = structuredClone(s); spoil(copy); assert.equal(await put(copy), 400, name); }
+});
+
+test('dashboard figures', () => {
+  const now = Date.parse('2027-01-01T12:00:00Z');
+  const ago = (days, hours = 0) => new Date(now - days * 864e5 + hours * 36e5).toISOString();
+  const [a, b] = seed.products;
+  const q = (o) => ({ items: [], message: '', agency: 'France', status: 'nouvelle', amount: null, answered: null, ...o });
+  const s = stats([
+    q({ date: ago(1) }), q({ date: ago(3), items: [{ id: a.id, name: a.name, qty: 2 }, { name: a.name, qty: 1 }] }),
+    q({ date: ago(5), status: 'gagnee', amount: 1000, answered: ago(5, 10) }), q({ date: ago(6), status: 'perdue', amount: 9000, answered: ago(6, 20), items: [{ id: b.id, name: 'Ancien nom', qty: 1 }] }),
+    q({ date: ago(29.99), status: 'devis', amount: 500, answered: ago(20) }),
+    q({ date: ago(40), status: 'gagnee', amount: 500, answered: ago(40, 5) }),
+    q({ date: ago(2), message: 'Inscription à la newsletter' }),
+  ], seed, 30, now);
+  assert.deepEqual([s.now.count, s.now.sales, s.now.rate, s.late, s.chase.count, s.chase.amount], [5, 1000, 0.5, 1, 1, 500]);
+  assert.equal(s.now.hours, 20);
+  assert.equal(s.before.count, 1);
+  assert.equal(s.series.reduce((n, x) => n + x.count, 0), 5);
+  assert.equal(s.series[0].count, 1);
+  assert.deepEqual(s.topProducts.find((p) => p.product.id === a.id), { product: a, count: 1, qty: 3 });
+  assert.equal(s.topProducts.find((p) => p.product.id === b.id).count, 1, 'a renamed product is still found');
+  assert.equal(stats([], seed, 91, now).now.rate, null);
+
+  const demo = invent(seed, now);
+  assert.ok(demo.every((d) => d.demo && d.email.endsWith('@example.com') && d.phone.startsWith('+33 6 39 98') && new Date(d.date) <= now && (!d.answered || new Date(d.answered) <= now)));
 });

@@ -18,7 +18,7 @@ export const LISTS = {
     filters: { 'sans-photo': ['Sans photo', (p) => !p.image], 'sans-texte': ['Sans description', (p) => !p.description], 'sans-prix': ['Prix sur devis', (p) => p.price == null] },
     row: (p, store) => ({ image: p.image, sub: store.categories.find((c) => c.id === p.category)?.name || 'Sans catégorie', tag: price(p, store.site) }),
     Form: ({ o, set, store }) => <>
-      <Text label="Nom" value={o.name} onChange={(v) => set({ name: v })} autoFocus={!o.name} />
+      <Text label="Nom" value={o.name} onChange={(v) => set({ name: v })} />
       <div className="two">
         <Select label="Catégorie" value={o.category} onChange={(v) => set({ category: v })} options={store.categories.map((c) => [c.id, c.name])} />
         <Num label={`Prix (${store.site.currency || 'devise à définir'})`} hint="Vide : « Prix sur devis »" min="0" value={o.price} onChange={(v) => set({ price: v })} />
@@ -36,12 +36,12 @@ export const LISTS = {
     row: (c, store) => ({ image: store.products.find((p) => p.category === c.id && p.image)?.image, sub: c.items, tag: many(inCategory(store, c), 'produit') }),
     locked: (c, store) => inCategory(store, c) > 0 && 'Cette catégorie contient des produits. Déplacez-les avant de la supprimer.',
     Form: ({ o, set, store }) => <>
-      <Text label="Nom" value={o.name} onChange={(v) => set({ name: v })} autoFocus={!o.name} />
+      <Text label="Nom" value={o.name} onChange={(v) => set({ name: v })} />
       <Text label="Exemples affichés sous le nom" value={o.items} maxLength="300" onChange={(v) => set({ items: v })} />
-      <Rows label="Sous-rayons" add="Ajouter un sous-rayon" max={80} value={subsOf(o)} onChange={(v) => set({ subs: v.join('\n') })} />
       <Text label="Titre de la page" hint="Repris par Google. Vide : le nom de la catégorie." maxLength="120" value={o.title} onChange={(v) => set({ title: v })} />
       <Area label="Texte de la page" rows={6} maxLength="2000" value={o.text} onChange={(v) => set({ text: v })} />
       <GooglePreview site={store.site} page={categoryMeta(o, store.products)} />
+      <details><summary>Sous-rayons ({subsOf(o).length})</summary><Rows label="Sous-rayons" add="Ajouter un sous-rayon" max={80} value={subsOf(o)} onChange={(v) => set({ subs: v.join('\n') })} /></details>
       <details><summary>Adresse de la page</summary><Text label="Adresse" placeholder={`/rayon/${o.id}`} hint="Ne la changez pas si la page est déjà connue de Google : l’ancienne adresse ne fonctionnerait plus." value={o.path} onChange={(v) => set({ path: v })} /></details>
     </>,
   },
@@ -49,7 +49,7 @@ export const LISTS = {
     key: 'brands', title: 'Marques', add: 'Ajouter une marque', first: true, grid: true, intro: 'Les 24 premières sont affichées sur la page d’accueil.',
     blank: () => ({ name: '', image: '' }),
     filters: { 'sans-logo': ['Sans logo', (b) => !b.image] }, row: (b) => ({ image: b.image }),
-    Form: ({ o, set }) => <><Text label="Nom" value={o.name} maxLength="60" onChange={(v) => set({ name: v })} autoFocus={!o.name} /><ImageField label="Logo" hint="Sans logo, le nom de la marque s’affiche." value={o.image} onChange={(v) => set({ image: v })} /></>,
+    Form: ({ o, set }) => <><Text label="Nom" value={o.name} maxLength="60" onChange={(v) => set({ name: v })} /><ImageField label="Logo" hint="Sans logo, le nom de la marque s’affiche." value={o.image} onChange={(v) => set({ image: v })} /></>,
   },
   metiers: {
     key: 'sectors', title: 'Métiers', add: 'Ajouter un métier', intro: 'La rubrique « Vous ouvrez… » propose une sélection de matériel par métier.',
@@ -57,7 +57,7 @@ export const LISTS = {
     Form: ({ o, set, store }) => {
       const kit = kitProducts(o, store.products);
       return <>
-        <Text label="Nom, avec son article" placeholder="une pizzeria" maxLength="60" value={o.name} onChange={(v) => set({ name: v })} autoFocus={!o.name} />
+        <Text label="Nom, avec son article" placeholder="une pizzeria" maxLength="60" value={o.name} onChange={(v) => set({ name: v })} />
         <fieldset className="pills"><legend>Catégories à proposer</legend>{store.categories.map((c) => { const on = o.categories.includes(c.id); return <button type="button" key={c.id} aria-pressed={on} onClick={() => set({ categories: on ? o.categories.filter((x) => x !== c.id) : [...o.categories, c.id] })}>{c.name}</button>; })}</fieldset>
         <div className="f"><span>Le visiteur verra</span>{kit.length ? <div className="kit-view">{kit.map((p) => <figure key={p.id}>{p.image ? <img src={p.image} alt="" /> : <I id="image" />}<figcaption>{p.name}</figcaption></figure>)}</div> : <small>Choisissez des catégories qui contiennent des produits.</small>}</div>
       </>;
@@ -69,7 +69,7 @@ export const LISTS = {
     filters: { 'sans-position': ['Absentes de la carte', (a) => !onMap(a)], 'sans-adresse': ['Sans adresse', (a) => !a.address] },
     row: (a, store) => ({ sub: a.address || 'Adresse à compléter', tag: a.phone || store.site.phone }),
     Form: ({ o, set, store: { site } }) => <>
-      <Text label="Ville ou pays" maxLength="60" value={o.name} onChange={(v) => set({ name: v })} autoFocus={!o.name} />
+      <Text label="Ville ou pays" maxLength="60" value={o.name} onChange={(v) => set({ name: v })} />
       <p className="soft">Un champ vide reprend les coordonnées générales du site.</p>
       <div className="two"><Text label="Téléphone" type="tel" placeholder={site.phone} value={o.phone} onChange={(v) => set({ phone: v })} /><Text label="WhatsApp" type="tel" placeholder={site.whatsapp} value={o.whatsapp} onChange={(v) => set({ whatsapp: v })} /></div>
       <Text label="E-mail" type="email" placeholder={site.email} value={o.email} onChange={(v) => set({ email: v })} />
@@ -80,12 +80,12 @@ export const LISTS = {
   services: {
     key: 'services', title: 'Services', add: 'Ajouter un service', intro: 'Les engagements affichés sous le haut de la page d’accueil.',
     label: 'title', blank: () => ({ title: '', text: '' }), row: (s) => ({ sub: s.text }),
-    Form: ({ o, set }) => <><Text label="Titre" maxLength="80" value={o.title} onChange={(v) => set({ title: v })} autoFocus={!o.title} /><Area label="Texte" maxLength="400" value={o.text} onChange={(v) => set({ text: v })} /></>,
+    Form: ({ o, set }) => <><Text label="Titre" maxLength="80" value={o.title} onChange={(v) => set({ title: v })} /><Area label="Texte" maxLength="400" value={o.text} onChange={(v) => set({ text: v })} /></>,
   },
   informations: {
     key: 'pages', title: 'Informations', add: 'Ajouter un lien', intro: 'Les liens du bas de page : conditions de vente, livraison, leasing…',
     label: 'title', blank: () => ({ title: '', url: '' }), row: (p) => ({ sub: p.url }),
-    Form: ({ o, set }) => <><Text label="Titre" maxLength="120" value={o.title} onChange={(v) => set({ title: v })} autoFocus={!o.title} /><Text label="Adresse" type="url" placeholder="https://" value={o.url} onChange={(v) => set({ url: v })} />{/^https:\/\/\S+$/.test(o.url) && <a className="b ghost" href={o.url} target="_blank" rel="noopener"><I id="external-link" />Ouvrir ce lien</a>}</>,
+    Form: ({ o, set }) => <><Text label="Titre" maxLength="120" value={o.title} onChange={(v) => set({ title: v })} /><Text label="Adresse" type="url" placeholder="https://" value={o.url} onChange={(v) => set({ url: v })} />{/^https:\/\/\S+$/.test(o.url) && <a className="b ghost" href={o.url} target="_blank" rel="noopener"><I id="external-link" />Ouvrir ce lien</a>}</>,
   },
 };
 
@@ -132,7 +132,7 @@ export default function List({ section, filter }) {
         </li>
       );
     })}</ul>
-    {item && <Drawer title={item[label] || add} close={close} actions={<>
+    {item && <Drawer title={item[label] || add} fresh={!item[label]} close={close} actions={<>
       {live && <a className="b ghost" href={url(live)} target="_blank" rel="noopener"><I id="external-link" />Voir sur le site</a>}
       {open > 0 && <button className="b ghost" onClick={() => { change((l) => [l[open], ...l.filter((_, i) => i !== open)]); setOpen(0); }}><I id="arrow-up" />Mettre en premier</button>}
       {copy && <button className="b ghost" onClick={() => insert({ ...item, id: uid(), name: `${item.name} (copie)` })}><I id="copy" />Dupliquer</button>}

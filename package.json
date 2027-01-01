@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "demo": "node --env-file=.env demo.js",
     "test": "node --test test.js"
   },
   "dependencies": {

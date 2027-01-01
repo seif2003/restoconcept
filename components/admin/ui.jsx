@@ -128,19 +128,19 @@ export function GooglePreview({ site, page }) {
   return (
     <div className="f"><span>Aperçu dans Google</span>
       <div className="google"><cite>{m.alternates.canonical.replace('https://', '').replaceAll('/', ' › ')}</cite><strong>{m.title}</strong><p>{m.description}</p></div>
-      <Meter name="Titre" n={m.title.length} max={60} /><Meter name="Description" n={page.description.length} max={155} />
+      <Meter name="Titre" n={m.title.length} max={60} />{page.description.length > 155 && <small>Google n’affiche qu’environ les 155 premiers caractères de la description.</small>}
     </div>
   );
 }
 
-export function Drawer({ title, close, actions, children }) {
+export function Drawer({ title, fresh, close, actions, children }) {
   const { dirty, saving, save, error } = useAdmin();
   const box = useRef();
-  useEffect(() => { const d = box.current; d.showModal(); return () => d.close(); }, []);
+  useEffect(() => { const d = box.current; d.showModal(); d.querySelector(fresh ? '.drawer-body input' : 'h2').focus(); return () => d.close(); }, []);
   return (
     <dialog className="drawer" ref={box} aria-label={title} onCancel={(e) => { if (e.target === box.current) { e.preventDefault(); close(); } }} onClick={(e) => { if (e.target === box.current) close(); }}>
       <div className="drawer-in">
-        <header><h2>{title}</h2><button className="ib" onClick={close} aria-label="Fermer"><I id="x" /></button></header>
+        <header><h2 tabIndex="-1">{title}</h2><button className="ib" onClick={close} aria-label="Fermer"><I id="x" /></button></header>
         <div className="stack drawer-body">{children}<div className="bar">{actions}</div></div>
         <footer>{error && <p className="bad" role="alert">{error}</p>}<button className="b ghost" onClick={close}>Fermer</button><button className="b main" disabled={!dirty || saving} onClick={save}>{saving ? 'Enregistrement…' : dirty ? 'Enregistrer' : 'Enregistré'}</button></footer>
       </div>
