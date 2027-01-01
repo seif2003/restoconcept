@@ -1,9 +1,9 @@
 'use client';
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { A, Icon, Picture } from './ui';
 import Chat from './Chat';
-import { catUrl, price, productUrl, specsOf } from '@/lib/shop';
+import { lineKey, linePrice, money, productUrl } from '@/lib/shop';
 
 const Ctx = createContext();
 export const useShop = () => useContext(Ctx);
@@ -19,39 +19,42 @@ export async function post(url, data) {
 const saved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* private browsing: nothing is kept */ } };
 
+// What the list keeps of a product: enough to show it again without asking the server.
+const lineOf = (p, qty, options) => ({ key: lineKey(p.id, options), id: p.id, name: p.name, ref: p.ref, path: p.path, image: p.image, price: p.price, starts: p.starts, qty, options });
+const isLine = (l) => l && typeof l.key === 'string' && typeof l.id === 'string' && typeof l.name === 'string' && Number.isInteger(l.qty) && Array.isArray(l.options);
+
 export default function Shop({ shop, children }) {
-  const { site, products, agencies, chatbot } = shop;
-  const byId = useMemo(() => Object.fromEntries(products.map((p) => [p.id, p])), [products]);
-  const [cart, setCart] = useState({});
+  const { site, agencies, chatbot } = shop;
+  const [cart, setCart] = useState([]);
   const [agencyIndex, setAgencyIndex] = useState(0);
-  const [query, setQuery] = useState('');
-  const [quick, setQuick] = useState(null); // product shown in the quick view
   const [list, setList] = useState(null); // { message } while the quote form is open
   const [chat, setChat] = useState({ open: false, question: '' });
 
   // The visitor's list and agency live in their browser, so they are read after the first display.
   useEffect(() => {
-    try { setCart(Object.fromEntries(Object.entries(JSON.parse(saved('liste')) || {}).filter(([id]) => byId[id]))); } catch { /* unreadable list: start empty */ }
+    try { setCart(JSON.parse(saved('liste')).filter(isLine)); } catch { /* none, or unreadable: start empty */ }
     setAgencyIndex(Math.max(0, agencies.findIndex((a) => a.name === saved('agence'))));
-  }, [byId, agencies]);
+  }, [agencies]);
 
   const changeCart = (next) => { setCart(next); keep('liste', JSON.stringify(next)); };
+  const limit = (n) => Math.min(999, Math.max(1, Math.trunc(n) || 1));
+  const join = (lines, line) => (lines.some((l) => l.key === line.key) ? lines.map((l) => (l.key === line.key ? { ...line, qty: limit(l.qty + line.qty) } : l)) : [...lines, line]);
   const value = {
-    ...shop, byId, cart, query, setQuery, quick, agencyIndex, agency: agencies[agencyIndex],
+    ...shop, cart, agencyIndex, agency: agencies[agencyIndex],
     contact: (k) => agencies[agencyIndex]?.[k] || site[k],
     chooseAgency: (i) => { setAgencyIndex(i); keep('agence', agencies[i].name); },
-    add: (ids, qty = 1) => { const next = { ...cart }; for (const id of ids) next[id] = Math.min(999, (next[id] || 0) + qty); changeCart(next); return next; },
-    setQty: (id, qty) => changeCart({ ...cart, [id]: Math.min(999, Math.max(1, Math.trunc(qty) || 1)) }),
-    remove: (id) => { const { [id]: _, ...rest } = cart; changeCart(rest); },
-    clear: () => changeCart({}),
-    openQuick: setQuick,
+    // Gives back how many of this product the list now holds.
+    add: (p, qty = 1, options = []) => { const next = join(cart, lineOf(p, qty, options)); changeCart(next); return next.filter((l) => l.id === p.id).reduce((n, l) => n + l.qty, 0); },
+    addAll: (products) => changeCart(products.reduce((lines, p) => join(lines, lineOf(p, 1, [])), cart)),
+    setQty: (key, qty) => changeCart(cart.map((l) => (l.key === key ? { ...l, qty: limit(qty) } : l))),
+    remove: (key) => changeCart(cart.filter((l) => l.key !== key)),
+    clear: () => changeCart([]),
     openList: (message = '') => setList({ message }),
-    askChat: (question = '') => { setQuick(null); setChat({ open: true, question }); },
+    askChat: (question = '') => setChat({ open: true, question }),
   };
   return (
     <Ctx.Provider value={value}>
       {children}
-      {quick && <QuickView id={quick} close={() => setQuick(null)} />}
       {list && <QuoteList message={list.message} close={() => setList(null)} />}
       <WhatsApp />
       {chatbot.enabled && <Chat open={chat.open} question={chat.question} setOpen={(open) => setChat({ open, question: '' })} />}
@@ -60,77 +63,36 @@ export default function Shop({ shop, children }) {
   );
 }
 
-function Dialog({ id, label, close, children }) {
-  const box = useRef();
-  useEffect(() => { if (!box.current.open) box.current.showModal(); }, []);
-  return <dialog id={id} ref={box} aria-labelledby={label} onClose={close} onClick={(e) => { if (e.target === box.current) close(); }}>{children}</dialog>;
-}
-
-// A plain click opens the quick view; a new tab, or a crawler, gets the full page.
-export function ProductLink({ product, children, ...rest }) {
-  const { openQuick } = useShop();
-  return <A href={productUrl(product)} {...rest} onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openQuick(product.id); }}>{children}</A>;
-}
-
-function QuickView({ id, close }) {
-  const { byId } = useShop();
-  const from = useRef(null);
-  useEffect(() => { from.current ??= location.pathname + location.search; history.replaceState(null, '', productUrl(byId[id])); document.getElementById('product').scrollTop = 0; }, [id, byId]);
-  // Following a link inside the view changes the page: only put the address back if it is still the product's.
-  useEffect(() => () => { if (/^\/produit\//.test(location.pathname) && from.current) history.replaceState(null, '', from.current); }, []);
-  return (
-    <Dialog id="product" label="product-name" close={close}>
-      <button className="icon" onClick={close} aria-label="Fermer">×</button>
-      <ProductView key={id} product={byId[id]} leave={close} />
-    </Dialog>
-  );
-}
-
-export function ProductView({ product: p, full = false, leave }) {
-  const { site, categories, products, chatbot, add, askChat } = useShop();
-  const [note, setNote] = useState('');
-  const cat = categories.find((c) => c.id === p.category);
-  const related = products.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
-  const [Title, Sub] = full ? ['h1', 'h2'] : ['h2', 'h3'];
-  return <>
-    <div className="product-main"><div className="photo"><Picture item={p} sizes="(max-width: 600px) 100vw, 520px" alt={p.name} first={full} /></div><div>
-      <A className="link" href={catUrl(cat)} onClick={leave}>{cat.name}</A>
-      <Title id="product-name">{p.name}</Title><p className="product-price">{price(p, site)}</p><p>{p.description}</p>
-      <ul className="spec-list">{specsOf(p).map((s) => <li key={s}>{s}</li>)}</ul>
-      <form className="product-add" onSubmit={(e) => { e.preventDefault(); setNote(`Ajouté. Votre liste en contient ${add([p.id], Math.trunc(e.target.elements.qty.value))[p.id]}.`); }}>
-        <label>Quantité<input name="qty" type="number" min="1" max="999" defaultValue="1" required /></label><button className="btn">Ajouter à ma liste</button></form>
-      <p className="form-status" role="status">{note}</p>
-      {chatbot.enabled && <button className="link" onClick={() => askChat(`Le produit « ${p.name} » convient-il à mon établissement ?`)}>Ce modèle me convient-il ? Demander conseil</button>}
-    </div></div>
-    {related.length > 0 && <><Sub className="related-title">Du même rayon</Sub><div className="related">{related.map((r) => {
-      const inside = <><Picture item={r} sizes="300px" /><span>{r.name}</span></>;
-      return full ? <A key={r.id} href={productUrl(r)}>{inside}</A> : <ProductLink key={r.id} product={r}>{inside}</ProductLink>;
-    })}</div></>}
-  </>;
-}
-
 function QuoteList({ message, close }) {
-  const { cart, byId, agency, setQty, remove, clear } = useShop();
+  const { site, cart, agency, setQty, remove, clear } = useShop();
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
-  const ids = Object.keys(cart);
+  const box = useRef();
+  const path = usePathname();
+  const from = useRef(path);
+  useEffect(() => { if (!box.current.open) box.current.showModal(); }, []);
+  useEffect(() => { if (path !== from.current) close(); }, [path]); // a product of the list was opened
+  const total = cart.reduce((n, l) => n + linePrice(l) * l.qty, 0);
+  const partial = cart.some((l) => l.price == null || l.starts);
   const send = async (e) => {
     e.preventDefault();
     const form = e.target;
     setBusy(true);
     try {
-      await post('/api/quotes', { ...Object.fromEntries(new FormData(form)), agency: agency?.name, items: ids.map((id) => ({ id, qty: cart[id] })) });
+      await post('/api/quotes', { ...Object.fromEntries(new FormData(form)), agency: agency?.name, items: cart.map(({ id, qty, options }) => ({ id, qty, options })) });
       clear(); form.reset(); setStatus('Demande envoyée. Nous vous répondons avec un devis.');
     } catch (err) { setStatus(err.message); }
     setBusy(false);
   };
   return (
-    <Dialog id="list" label="list-title" close={close}><div className="ticket">
+    <dialog id="list" ref={box} aria-labelledby="list-title" onClose={close} onClick={(e) => { if (e.target === box.current) close(); }}><div className="ticket">
       <div className="ticket-head"><h2 id="list-title">Ma liste</h2><button className="icon" onClick={close} aria-label="Fermer">×</button></div>
-      <div>{ids.map((id) => <div className="row" key={id}><Picture item={byId[id]} sizes="60px" /><span>{byId[id].name}</span>
-        <input type="number" min="1" max="999" key={cart[id]} defaultValue={cart[id]} onBlur={(e) => setQty(id, e.target.value)} aria-label={`Quantité, ${byId[id].name}`} />
-        <button className="icon" onClick={() => remove(id)} aria-label={`Retirer ${byId[id].name}`}>×</button></div>)}
-        {!ids.length && <p>Votre liste est vide. Ajoutez du matériel, ou décrivez simplement votre projet ci-dessous.</p>}</div>
+      <div>{cart.map((l) => <div className="row" key={l.key}><Picture item={l} />
+        <span><A href={productUrl(l)}>{l.name}</A>{l.options.map((o) => <small key={`${o.g}.${o.i}`}>+ {o.name}</small>)}{l.price != null && <small><b>{money(linePrice(l) * l.qty, site)} HT</b></small>}</span>
+        <input type="number" min="1" max="999" key={l.qty} defaultValue={l.qty} onBlur={(e) => setQty(l.key, e.target.value)} aria-label={`Quantité, ${l.name}`} />
+        <button className="icon" onClick={() => remove(l.key)} aria-label={`Retirer ${l.name}`}>×</button></div>)}
+        {cart.length > 0 && total > 0 && <p className="total">Total indicatif : <strong>{money(total, site)} HT</strong>{partial && <small>Certains prix restent à confirmer dans le devis.</small>}</p>}
+        {!cart.length && <p>Votre liste est vide. Ajoutez du matériel, ou décrivez simplement votre projet ci-dessous.</p>}</div>
       <form id="quote" onSubmit={send}>
         <label>Nom ou établissement<input name="name" required maxLength="100" autoComplete="name" /></label>
         <label>Téléphone<input name="phone" type="tel" maxLength="40" autoComplete="tel" /></label>
@@ -139,15 +101,15 @@ function QuoteList({ message, close }) {
         <p className="form-status" role="status">{status}</p>
         <button className="btn" disabled={busy}>Envoyer la demande</button>
       </form>
-    </div></Dialog>
+    </div></dialog>
   );
 }
 
 function WhatsApp() {
-  const { cart, byId, contact } = useShop();
+  const { cart, contact } = useShop();
   const number = contact('whatsapp');
   if (!number) return null;
-  const lines = Object.keys(cart).map((id) => `- ${cart[id]} x ${byId[id].name}`);
+  const lines = cart.map((l) => `- ${l.qty} x ${l.name}${l.ref ? ` (réf. ${l.ref})` : ''}${l.options.map((o) => `\n  + ${o.name}`).join('')}`);
   const text = lines.length ? `Bonjour, je souhaite un devis pour :\n${lines.join('\n')}` : 'Bonjour, je souhaite un renseignement sur votre matériel.';
   return <a className="whatsapp" href={`https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener"><Icon id="whatsapp" className="ico solid" />WhatsApp</a>;
 }

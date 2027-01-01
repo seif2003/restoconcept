@@ -1,14 +1,13 @@
 'use client';
 import { useState } from 'react';
-import { TalkForm, TalkLog, useTalk } from '../Chat';
+import { ChatProduct, TalkForm, TalkLog, useTalk } from '../Chat';
 import { Area, Card, Choice, Confirm, Field, I, Num, Rows, Select, Switch, Text, useAdmin } from './ui';
 import { HANDOFFS, LANGUAGES, LENGTHS, MODELS, TONES } from '@/lib/bot';
-import { productUrl } from '@/lib/shop';
 
 const names = (choices) => Object.entries(choices).map(([k, [name]]) => [k, name]);
 
 export default function Assistant() {
-  const { store, update, api, hasKey } = useAdmin();
+  const { store, update, api, hasKey, counts, tree } = useAdmin();
   const bot = store.chatbot;
   const set = (patch) => update('chatbot', (b) => ({ ...b, ...patch }));
   const on = (key) => ({ value: bot[key], onChange: (v) => set({ [key]: v }) });
@@ -58,9 +57,9 @@ export default function Assistant() {
       </div>
       <aside className="try" id="try" aria-label="Essai de l’assistant">
         <div className="try-head"><div><strong>{bot.name || 'Assistant'}</strong><small>Essai avec les réglages à l’écran</small></div><button className="b ghost" disabled={!state.talk.length || state.busy} onClick={state.reset}>Recommencer</button></div>
-        <TalkLog bot={bot} state={state} products={Object.fromEntries(store.products.map((p) => [p.id, p]))} render={(p) => <a href={productUrl(p)} target="_blank" rel="noopener">Voir</a>} />
+        <TalkLog bot={bot} state={state} render={(p) => <ChatProduct key={p.id} product={p} site={store.site} showPrice={bot.showPrices} />} />
         <TalkForm state={state} />
-        <p className="soft">Il connaît déjà {store.products.length} produits, {store.categories.length} catégories, {store.brands.length} marques, vos services et {store.agencies.length} agences, tels qu’enregistrés.</p>
+        <p className="soft">Il cherche parmi vos {counts.products.toLocaleString('fr-FR')} produits et {tree.length.toLocaleString('fr-FR')} catégories, et connaît vos {store.brands.length} marques, services et agences, tels qu’enregistrés.</p>
       </aside>
     </div>
   </>;

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Confirm, I, useAdmin } from './ui';
-import { plain, tel } from '@/lib/shop';
+import { money, plain, tel } from '@/lib/shop';
 import { CHASE, isLate, isNews, STATUS, toChase } from '@/lib/stats';
 
 export const when = (date) => new Date(date).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
@@ -10,7 +10,7 @@ const whatsapp = (phone) => /^\s*(\+|00)/.test(phone) && `https://wa.me/${phone.
 // A cell starting with = + - @ runs as a formula in Excel, so it is neutralised. Phone numbers are left alone.
 const cell = (v) => `"${(/^[=+\-@\t\r]/.test(v) && !/^\+?[\d ().-]+$/.test(v) ? `'${v}` : v).replaceAll('"', '""')}"`;
 function download(quotes) {
-  const rows = [['Date', 'Statut', 'Montant', 'Nom', 'Téléphone', 'E-mail', 'Agence', 'Produits', 'Message', 'Exemple'], ...quotes.map((q) => [when(q.date), STATUS[q.status], String(q.amount ?? ''), q.name, q.phone, q.email, q.agency, q.items.map((i) => `${i.qty} x ${i.name}`).join(', '), q.message, q.demo ? 'oui' : ''])];
+  const rows = [['Date', 'Statut', 'Montant', 'Nom', 'Téléphone', 'E-mail', 'Agence', 'Produits', 'Message', 'Exemple'], ...quotes.map((q) => [when(q.date), STATUS[q.status], String(q.amount ?? ''), q.name, q.phone, q.email, q.agency, q.items.map((i) => `${i.qty} x ${i.name}${i.ref ? ` (${i.ref})` : ''}${i.options?.length ? ` + ${i.options.join(' + ')}` : ''}`).join(', '), q.message, q.demo ? 'oui' : ''])];
   const url = URL.createObjectURL(new Blob([`\ufeff${rows.map((r) => r.map((v) => cell(v || '')).join(';')).join('\r\n')}`], { type: 'text/csv' }));
   Object.assign(document.createElement('a'), { href: url, download: 'demandes.csv' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -33,7 +33,7 @@ export default function Requests({ filter }) {
   const [most, setMost] = useState(40);
   const tab = TABS[filter] ? filter : '';
   const words = plain(query).split(/\s+/).filter(Boolean);
-  const shown = quotes.filter((q) => TABS[tab][1](q) && words.every((w) => plain([q.name, q.phone, q.email, q.agency, q.message, ...q.items.map((i) => i.name)].join(' ')).includes(w)));
+  const shown = quotes.filter((q) => TABS[tab][1](q) && words.every((w) => plain([q.name, q.phone, q.email, q.agency, q.message, ...q.items.flatMap((i) => [i.name, i.ref])].join(' ')).includes(w)));
   const act = async (data) => { setFailed(''); try { setQuotes((await api('POST', '/api/admin/quote', data)).quotes); } catch (e) { setFailed(e.message); } };
   return <>
     <header className="head"><div><h1>Demandes de devis</h1><p className="soft">Le statut et le montant alimentent le tableau de bord.</p></div><button className="b" disabled={!shown.length} onClick={() => download(shown)}><I id="download" />Exporter pour Excel</button></header>
@@ -52,7 +52,7 @@ export default function Requests({ filter }) {
           {q.phone && whatsapp(q.phone) && <a className="b" href={whatsapp(q.phone)} target="_blank" rel="noopener"><I id="message-circle" />WhatsApp</a>}
           {q.email && <a className="b" href={`mailto:${q.email}?subject=${encodeURIComponent('Votre demande de devis')}`}><I id="mail" />{q.email}</a>}
         </div>
-        {q.items.length > 0 && <ul>{q.items.map((i, n) => <li key={n}><b>{i.qty} ×</b> {i.name}</li>)}</ul>}
+        {q.items.length > 0 && <ul>{q.items.map((i, n) => <li key={n}><b>{i.qty} ×</b> {i.id ? <a href={`#produits/${i.id}`}>{i.name}</a> : i.name}{i.ref && <small>Réf. {i.ref}</small>}{i.options?.map((o) => <small key={o}>+ {o}</small>)}{i.price != null && <small>{money(i.price * i.qty, store.site)} HT au catalogue</small>}</li>)}</ul>}
         {q.message && <blockquote>{q.message}</blockquote>}
         <footer className="bar">
           {!isNews(q) && <div className="choice" role="group" aria-label="Statut"><div>{Object.entries(STATUS).map(([k, name]) => <button key={k} aria-pressed={k === q.status} onClick={() => k !== q.status && act({ id: q.id, status: k })}>{name}</button>)}</div></div>}

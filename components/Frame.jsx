@@ -1,21 +1,23 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Form from 'next/form';
 import { usePathname } from 'next/navigation';
 import { A, CatLinks, Icon } from './ui';
 import { post, useShop } from './Shop';
-import { catUrl, subsOf, tel } from '@/lib/shop';
+import { catUrl, SEARCH, tel } from '@/lib/shop';
 
 const Phone = () => { const n = useShop().contact('phone'); return n ? <a href={tel(n)}>{n}</a> : null; };
 const Mail = (props) => { const m = useShop().contact('email'); return m ? <a {...props} href={`mailto:${m}`}>{m}</a> : null; };
 
 export function Header() {
-  const { site, categories, agencies, agencyIndex, chooseAgency, cart, openList, query, setQuery, quick } = useShop();
+  const { site, categories, agencies, agencyIndex, chooseAgency, cart, openList } = useShop();
   const [current, setCurrent] = useState(categories[0]);
+  const [children, setChildren] = useState(null); // sub-sections of every department, read when the menu opens
   const [away, setAway] = useState(false);
   const menu = useRef();
   const head = useRef();
+  const field = useRef();
   const path = usePathname();
-  const home = path === '/' || !!quick && !!document.querySelector('.bento');
 
   // On small screens the header leaves while scrolling down and returns on the way up.
   useEffect(() => {
@@ -24,25 +26,28 @@ export function Header() {
     addEventListener('scroll', move, { passive: true });
     return () => removeEventListener('scroll', move);
   }, []);
+  useEffect(() => { field.current.value = path === SEARCH ? new URLSearchParams(location.search).get('q') || '' : ''; }, [path]);
 
   const closeMenu = () => menu.current.hidePopover();
-  const { openList: want } = useShop();
+  const openMenu = () => {
+    menu.current.style.top = `${head.current.getBoundingClientRect().bottom}px`;
+    if (!children) fetch('/api/menu').then((r) => r.json()).then(setChildren, () => {});
+  };
   return <>
     <header className={`site-head ${away ? 'away' : ''}`} ref={head}>
       <div className="util"><div className="wrap"><span id="slogan">{site.slogan || 'Matériel de cuisine professionnelle'}</span><div className="util-right"><div className="contact"><Phone /><Mail className="mail" /></div>
         {agencies.length > 1 && <label><span>Agence</span><select value={agencyIndex} onChange={(e) => chooseAgency(Number(e.target.value))}>{agencies.map((a, i) => <option key={a.name} value={i}>{a.name}</option>)}</select></label>}</div></div></div>
       <div className="top">
         <A className="brand" href="/"><img id="logo" src={site.logo || '/img/logo.svg'} alt="" width="136" height="52" /><span className={site.logo ? 'sr' : ''}>{site.brand}</span></A>
-        {/* Away from the home page the form simply loads /?q=… */}
-        <form id="search" role="search" action="/" onSubmit={(e) => { if (!home) return; e.preventDefault(); document.getElementById('catalogue').scrollIntoView(); document.getElementById('results-title').focus({ preventScroll: true }); }}>
-          <label className="sr" htmlFor="q">Chercher un équipement</label><input id="q" name="q" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Chercher un four, un pétrin, une armoire froide…" autoComplete="off" /><button aria-label="Chercher"><Icon id="go" /></button></form>
-        <button className="btn" onClick={() => openList()}><Icon id="liste" />Ma liste <span id="count">{Object.values(cart).reduce((a, b) => a + b, 0)}</span></button>
+        <Form id="search" role="search" action={SEARCH} prefetch={false}>
+          <label className="sr" htmlFor="q">Chercher un équipement</label><input id="q" name="q" type="search" ref={field} maxLength="80" placeholder="Four, pétrin, marque, référence…" autoComplete="off" /><button aria-label="Chercher"><Icon id="go" /></button></Form>
+        <button className="btn" onClick={() => openList()}><Icon id="liste" />Ma liste <span id="count">{cart.reduce((n, l) => n + l.qty, 0)}</span></button>
       </div>
       <nav className="nav" aria-label="Rayons"><div className="wrap"><button className="all" popoverTarget="menu"><Icon id="menu" />Tous les rayons</button><div id="nav-cats"><CatLinks categories={categories.slice(0, 9)} /></div></div></nav>
     </header>
-    <div id="menu" popover="auto" ref={menu} aria-label="Tous les rayons" onBeforeToggle={() => { menu.current.style.top = `${head.current.getBoundingClientRect().bottom}px`; }}>
+    <div id="menu" popover="auto" ref={menu} aria-label="Tous les rayons" onBeforeToggle={(e) => { if (e.newState === 'open') openMenu(); }}>
       <div id="menu-list">{categories.map((c) => <A key={c.id} href={catUrl(c)} data-on={c === current ? '' : undefined} onMouseEnter={() => setCurrent(c)} onFocus={() => setCurrent(c)} onClick={closeMenu}>{c.name}</A>)}</div>
-      <div id="menu-panel"><h3>{current.name}</h3><div>{subsOf(current).map((s) => <button key={s} onClick={() => { closeMenu(); want(`Je recherche : ${s}`); }}>{s}</button>)}{!current.subs && <p>{current.items}</p>}</div><A className="link" href={catUrl(current)} onClick={closeMenu}>Voir le rayon</A></div>
+      <div id="menu-panel"><h3>{current.name}</h3><div>{children?.[current.id]?.map((c) => <A key={c.id} href={catUrl(c)} onClick={closeMenu}>{c.name}</A>) ?? <p>{current.items}</p>}</div><A className="link" href={catUrl(current)} onClick={closeMenu}>Voir le rayon</A></div>
     </div>
   </>;
 }

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { locate, onMap, place } from '@/lib/map';
 import { meta } from '@/lib/seo';
+import { label as brandRef, plain, small } from '@/lib/shop';
 
 export const Ctx = createContext();
 export const useAdmin = () => useContext(Ctx);
@@ -79,8 +80,8 @@ async function shrink(file) {
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(picture.width * ratio), height: Math.round(picture.height * ratio) });
   canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height);
   const as = (type) => new Promise((done) => canvas.toBlob(done, type, 0.86));
-  const small = await as('image/webp'); // Safari answers with a PNG, which can stay too heavy
-  return small.size < 3.5e6 ? small : as('image/jpeg');
+  const light = await as('image/webp'); // Safari answers with a PNG, which can stay too heavy
+  return light.size < 3.5e6 ? light : as('image/jpeg');
 }
 
 export function ImageField({ label, hint, value, onChange }) {
@@ -91,7 +92,7 @@ export function ImageField({ label, hint, value, onChange }) {
   const send = async (file) => {
     if (!file) return;
     setBusy(true); setFailed('');
-    try { const small = await shrink(file); latest.current((await api('POST', '/api/admin/upload', small, small.type)).url); } catch (e) { setFailed(e.message); }
+    try { const light = await shrink(file); latest.current((await api('POST', '/api/admin/upload', light, light.type)).url); } catch (e) { setFailed(e.message); }
     setBusy(false);
   };
   return (
@@ -133,17 +134,78 @@ export function GooglePreview({ site, page }) {
   );
 }
 
-export function Drawer({ title, fresh, close, actions, children }) {
-  const { dirty, saving, save, error } = useAdmin();
+// own: the saving state of a page edited on its own, instead of the site's.
+export function Drawer({ title, fresh, close, actions, own, children }) {
+  const admin = useAdmin();
+  const { dirty, saving, save, error } = own || admin;
   const box = useRef();
   useEffect(() => { const d = box.current; d.showModal(); d.querySelector(fresh ? '.drawer-body input' : 'h2').focus(); return () => d.close(); }, []);
   return (
-    <dialog className="drawer" ref={box} aria-label={title} onCancel={(e) => { if (e.target === box.current) { e.preventDefault(); close(); } }} onClick={(e) => { if (e.target === box.current) close(); }}>
+    <dialog className="drawer" ref={box} aria-label={title} onKeyDown={(e) => { if (own && (e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (dirty && !saving) save(); } }} onCancel={(e) => { if (e.target === box.current) { e.preventDefault(); close(); } }} onClick={(e) => { if (e.target === box.current) close(); }}>
       <div className="drawer-in">
         <header><h2 tabIndex="-1">{title}</h2><button className="ib" onClick={close} aria-label="Fermer"><I id="x" /></button></header>
         <div className="stack drawer-body">{children}<div className="bar">{actions}</div></div>
         <footer>{error && <p className="bad" role="alert">{error}</p>}<button className="b ghost" onClick={close}>Fermer</button><button className="b main" disabled={!dirty || saving} onClick={save}>{saving ? 'Enregistrement…' : dirty ? 'Enregistrer' : 'Enregistré'}</button></footer>
       </div>
     </dialog>
+  );
+}
+
+// Two linked texts per row: a feature and its value, a document and its address.
+export function Pairs({ names, hint, value, onChange }) {
+  const [rows, setRows] = useState(value);
+  const apply = (next) => { setRows(next); onChange(next.filter(([a, b]) => a.trim() && b.trim())); };
+  const edit = (i, at, v) => apply(rows.map((r, n) => (n === i ? r.map((x, k) => (k === at ? v : x)) : r)));
+  return (
+    <div className="rows">{hint && <small>{hint}</small>}
+      {rows.map((r, i) => <div className="row-edit" key={i}>{names.map((name, at) => <input key={name} aria-label={`${name}, ligne ${i + 1}`} placeholder={name} value={r[at]} onChange={(e) => edit(i, at, e.target.value)} />)}
+        <button type="button" className="ib" aria-label={`Retirer ${r[0] || 'la ligne'}`} onClick={() => apply(rows.filter((_, n) => n !== i))}><I id="x" /></button></div>)}
+      <button type="button" className="b ghost" onClick={() => setRows([...rows, ['', '']])}><I id="plus" />Ajouter</button>
+    </div>
+  );
+}
+
+// Type a few letters, pick in the list. Used for sections and products.
+function Finder({ label, hint, placeholder, results, query, setQuery, pick }) {
+  return (
+    <div className="f"><span>{label}</span>
+      <div className="finder"><input aria-label={label} type="search" placeholder={placeholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+        {query && <ul>{results?.map(({ key, name, sub, image }) => <li key={key}><button type="button" onClick={() => { pick(key); setQuery(''); }}>{image !== undefined && <span className="thumb">{image ? <img src={small(image)} alt="" /> : <I id="image" />}</span>}<span className="what"><strong>{name}</strong>{sub && <small>{sub}</small>}</span></button></li>)}{results && !results.length && <li><small>Rien ne correspond.</small></li>}</ul>}</div>
+      {hint && <small>{hint}</small>}
+    </div>
+  );
+}
+
+export function SectionField({ label, tree, value, onChange }) {
+  const [query, setQuery] = useState('');
+  const byId = new Map(tree.map((s) => [s.id, s]));
+  const line = (s) => { const l = []; for (let x = s; x && l.length < 12; x = byId.get(x.parent)) l.unshift(x.name); return l.join(' › '); };
+  const words = plain(query).split(/\s+/).filter(Boolean);
+  const results = tree.filter((s) => words.every((w) => plain(line(s)).includes(w))).slice(0, 30).map((s) => ({ key: s.id, name: s.name, sub: line(byId.get(s.parent)) }));
+  return <div><Finder label={label} placeholder={value ? 'Chercher une autre catégorie…' : 'Chercher une catégorie…'} query={query} setQuery={setQuery} results={results} pick={onChange} />{byId.has(value) && <p className="picked">{line(byId.get(value))}</p>}</div>;
+}
+
+// max = 1: one product. Otherwise an ordered selection.
+export function ProductField({ label, hint, value, onChange, max = 1 }) {
+  const { api } = useAdmin();
+  const [query, setQuery] = useState('');
+  const [found, setFound] = useState(null);
+  const [known, setKnown] = useState({});
+  const ids = value.join(',');
+  const learn = (items) => setKnown((k) => ({ ...k, ...Object.fromEntries(items.map((p) => [p.id, p])) }));
+  useEffect(() => { if (ids) api('GET', `/api/admin/product?ids=${ids}`).then((d) => learn(d.items), () => {}); }, [ids, api]);
+  useEffect(() => {
+    if (!query.trim()) { setFound(null); return; }
+    let live = true;
+    const t = setTimeout(() => api('GET', `/api/admin/product?${new URLSearchParams({ q: query })}`).then((d) => { if (live) { learn(d.items); setFound(d.items); } }, () => {}), 250);
+    return () => { live = false; clearTimeout(t); };
+  }, [query, api]);
+  const pick = (id) => onChange(max === 1 ? [id] : value.includes(id) ? value : [...value, id].slice(0, max));
+  return (
+    <div>
+      {value.length < max || max === 1 ? <Finder label={label} hint={hint} placeholder="Nom, référence, marque…" query={query} setQuery={setQuery} results={found?.slice(0, 20).map((p) => ({ key: p.id, name: p.name, sub: brandRef(p), image: p.image }))} pick={pick} /> : <div className="f"><span>{label}</span><small>{max} produits au maximum.</small></div>}
+      <ul className="lines chosen">{value.map((id, i) => { const p = known[id]; return <li key={id}><div className="line"><span className="thumb">{p?.image ? <img src={small(p.image)} alt="" /> : <I id="image" />}</span><span className="what"><strong>{p?.name || 'Produit introuvable'}</strong>{p && <small>{brandRef(p)}</small>}</span></div>
+        <span className="order">{max > 1 && <Arrows i={i} last={value.length - 1} name={p?.name || id} move={(a, b) => onChange(swap(value, a, b))} />}<button type="button" className="ib" aria-label={`Retirer ${p?.name || id}`} onClick={() => onChange(value.filter((x) => x !== id))}><I id="x" /></button></span></li>; })}</ul>
+    </div>
   );
 }

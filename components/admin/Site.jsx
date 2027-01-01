@@ -1,5 +1,5 @@
 'use client';
-import { Area, Card, Field, GooglePreview, ImageField, Select, Text, useAdmin } from './ui';
+import { Area, Card, Field, GooglePreview, ImageField, ProductField, Text, useAdmin } from './ui';
 import { homeMeta } from '@/lib/seo';
 import { colours } from '@/lib/shop';
 
@@ -7,9 +7,8 @@ const Colour = ({ label, value, onChange }) => <Field label={label}><span classN
 
 export default function Site() {
   const { store, update } = useAdmin();
-  const { site, products } = store;
+  const { site } = store;
   const on = (key) => ({ value: site[key], onChange: (v) => update('site', (s) => ({ ...s, [key]: v })) });
-  const choices = [['', 'Choix automatique'], ...products.map((p) => [p.id, p.name])];
   const valid = [site.mainColor, site.accentColor].every((c) => /^#[0-9a-f]{6}$/i.test(c));
   return <>
     <header className="head"><div><h1>Site</h1><p className="soft">Identité, page d’accueil et coordonnées générales.</p></div></header>
@@ -24,8 +23,7 @@ export default function Site() {
         <Text label="Phrase tout en haut" {...on('slogan')} />
         <Text label="Titre principal" {...on('tagline')} />
         <Area label="Texte sous le titre" maxLength="400" {...on('intro')} />
-        <Select label="Grand produit" options={choices} {...on('featured')} />
-        <Select label="Petit produit" options={choices} {...on('spotlight')} />
+        {[['featured', 'Grand produit'], ['spotlight', 'Petit produit']].map(([key, label]) => <ProductField key={key} label={label} hint="Vide : une bonne affaire du moment." value={site[key] ? [site[key]] : []} onChange={([id = '']) => on(key).onChange(id)} />)}
       </Card>
       <Card title="Coordonnées" text="Utilisées quand une agence n’a pas les siennes. Un champ vide n’apparaît pas.">
         <div className="two"><Text label="Téléphone" type="tel" {...on('phone')} /><Text label="WhatsApp" type="tel" hint="Avec l’indicatif, par exemple +33" {...on('whatsapp')} /></div>

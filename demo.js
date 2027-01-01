@@ -22,7 +22,7 @@ export function invent({ products, agencies }, now = Date.now(), total = 320) {
     const trade = pick({ Pizzeria: 5, Restaurant: 6, Boulangerie: age < 91 ? 6 : 3, Snack: 4, Café: 3, Boucherie: 2 });
     const agency = pick(places);
     const items = new Map();
-    for (let i = 0; i < 1 + Math.floor(random() * 3); i++) { const c = pick(trades[trade]); const own = products.filter((p) => p.category === c); const p = own[Math.floor(own.length * random() ** 2)]; if (p) items.set(p.id, { id: p.id, name: p.name, qty: random() < 0.8 ? 1 : 2 }); }
+    for (let i = 0; i < 1 + Math.floor(random() * 3); i++) { const c = pick(trades[trade]); const own = products.filter((p) => p.dept === c); const p = own[Math.floor(own.length * random() ** 2)]; if (p) items.set(p.id, { id: p.id, name: p.name, ref: p.ref, dept: p.dept, price: p.price, options: [], qty: random() < 0.8 ? 1 : 2 }); }
     const date = now - age * 864e5;
     const wait = habits[agency].hours * (0.3 + 1.9 * random()) * 36e5;
     const open = date + wait > now || (age < 9 && random() < 0.35);
@@ -30,7 +30,7 @@ export function invent({ products, agencies }, now = Date.now(), total = 320) {
     const two = (x) => String(Math.floor(x * 100)).padStart(2, '0');
     return {
       id: crypto.randomUUID(), demo: true, date: new Date(date).toISOString(), status, answered: open ? null : new Date(date + wait).toISOString(),
-      amount: open ? null : Math.round((items.size || 1) * (900 + 5200 * random() ** 1.5) / 10) * 10,
+      amount: open ? null : Math.round(([...items.values()].reduce((n, i) => n + (i.price ?? 1500) * i.qty, 0) || 2500) * (0.88 + 0.12 * random()) / 10) * 10,
       // +33 6 39 98 is a range kept for fiction, and example.com belongs to nobody.
       name: `${trade} Démo ${n + 1}`, phone: `+33 6 39 98 ${two(random())} ${two(random())}`, email: `demo${n + 1}@example.com`, agency, items: [...items.values()],
       message: items.size ? ['', '', 'Ouverture dans deux mois.', 'Remplacement d’un appareil en panne.', 'Pouvez-vous livrer et installer ?'][Math.floor(random() * 5)] : 'Je souhaite un conseil pour équiper ma cuisine.',
@@ -39,7 +39,9 @@ export function invent({ products, agencies }, now = Date.now(), total = 320) {
 }
 
 if (import.meta.main) {
-  const rows = invent(await call('rpc/load_store', 'POST', {}));
+  const find = (cat) => call('rpc/find_products', 'POST', { f: { cat, max: 9000, sort: 'promo', size: 25 } }).then((d) => d.items);
+  const depts = (await call('sections?parent=eq.&select=id', 'GET')).map((s) => s.id);
+  const rows = invent({ products: (await Promise.all(depts.map(find))).flat(), agencies: (await call('rpc/load_site', 'POST', {})).agencies });
   await call('quotes?demo=is.true', 'DELETE');
   await call('quotes', 'POST', rows);
   console.log(`${rows.length} demandes fictives ajoutées.`);

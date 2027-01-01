@@ -1,26 +1,18 @@
-import { notFound } from 'next/navigation';
-import { ProductView } from '@/components/Shop';
-import { Crumbs, JsonLd } from '@/components/ui';
-import { breadcrumb, meta, productCrumbs, productData, productMeta } from '@/lib/seo';
-import { getStore } from '@/lib/store';
+import { notFound, permanentRedirect } from 'next/navigation';
+import Product from '@/components/Product';
+import { meta, productMeta } from '@/lib/seo';
+import { productUrl } from '@/lib/shop';
+import { getProduct, getStore } from '@/lib/store';
 
-export const generateStaticParams = async () => (await getStore()).products.slice(0, 200).map((p) => ({ id: p.id }));
+// Products created in the back office. Those of the former site keep their own address.
+export const generateStaticParams = () => [];
 
 async function find({ params }) {
-  const { id } = await params;
-  const store = await getStore();
-  const product = store.products.find((p) => p.id === id) || notFound();
-  return { ...store, product, category: store.categories.find((c) => c.id === product.category) };
+  const product = (await getProduct((await params).id, 'id')) || notFound();
+  if (product.path) permanentRedirect(productUrl(product));
+  return product;
 }
 
-export async function generateMetadata(props) { const { site, product } = await find(props); return meta(site, productMeta(product)); }
+export async function generateMetadata(props) { const [{ site }, p] = await Promise.all([getStore(), find(props)]); return meta(site, productMeta(p)); }
 
-export default async function Product(props) {
-  const { site, product, category } = await find(props);
-  const crumbs = productCrumbs(product, category);
-  return <>
-    <JsonLd data={[...productData(site, product, category), breadcrumb(crumbs)]} />
-    <Crumbs items={crumbs} />
-    <section className="wrap product-page"><ProductView key={product.id} product={product} full /></section>
-  </>;
-}
+export default async function Page(props) { return <Product product={await find(props)} />; }

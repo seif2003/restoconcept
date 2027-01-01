@@ -39,14 +39,15 @@ function Columns({ series }) {
 function Bars({ rows, empty }) {
   const most = Math.max(...rows.map((r) => r.count), 1);
   if (!rows.length) return <p className="soft">{empty}</p>;
-  return <ul className="bars">{rows.map((r) => <li key={r.name}><a href={r.href}><span>{r.name}</span><span className="track"><i style={{ width: `${(r.count / most) * 85}%` }} /><b>{r.count}</b></span><div className="tip"><strong>{n(r.count, 'demande', 'demandes')}</strong>{r.detail}</div></a></li>)}</ul>;
+  return <ul className="bars">{rows.map((r) => <li key={r.key ?? r.name}><a href={r.href}><span>{r.name}</span><span className="track"><i style={{ width: `${(r.count / most) * 85}%` }} /><b>{r.count}</b></span><div className="tip"><strong>{n(r.count, 'demande', 'demandes')}</strong>{r.detail}</div></a></li>)}</ul>;
 }
 
 export default function Dashboard({ filter }) {
-  const { store, quotes, setQuotes, hasKey, api, notify } = useAdmin();
-  const { products, categories, brands, agencies, site, chatbot } = store;
+  const { store, quotes, setQuotes, hasKey, api, notify, tree, counts } = useAdmin();
+  const { brands, agencies, site, chatbot } = store;
+  const categories = useMemo(() => tree.filter((s) => !s.parent), [tree]);
   const days = PERIODS[filter] ? Number(filter) : 91;
-  const s = useMemo(() => stats(quotes, store, days), [quotes, store, days]);
+  const s = useMemo(() => stats(quotes, { categories, agencies }, days), [quotes, categories, agencies, days]);
   const money = (v) => `${Math.round(v).toLocaleString('fr-FR')} ${site.currency}`;
   const change = (k) => (s.before?.[k] && s.now[k] !== null ? ((s.now[k] - s.before[k]) / s.before[k]) * 100 : null);
   const demo = quotes.filter((q) => q.demo).length;
@@ -58,14 +59,13 @@ export default function Dashboard({ filter }) {
     s.chase.count > 0 && [`Relancer ${n(s.chase.count, 'devis', 'devis')}`, `${money(s.chase.amount)} en attente depuis plus de ${CHASE} jours`, 'demandes/relance'],
     s.weak && [`Aider l’agence ${s.weak.name} à conclure`, `${percent(s.weak.rate)} de demandes gagnées, contre ${percent(s.now.rate)} en moyenne`, 'agences'],
     s.rising && [`Mettre en avant le rayon ${s.rising.category.name}`, `${s.rising.count} demandes, contre ${s.rising.before} sur la période d’avant`, 'site'],
-    s.noPhoto && [`Ajouter une photo à « ${s.noPhoto.product.name} »`, `Demandé ${s.noPhoto.count} fois sans photo`, 'produits/sans-photo'],
   ].filter(Boolean);
   const miss = (list, test, one, more, to) => { const c = list.filter(test).length; return c > 0 && [n(c, one, more), to]; };
   const todo = [
     !hasKey && ['L’assistant n’a pas de clé OpenAI', 'assistant'], hasKey && !chatbot.enabled && ['L’assistant est masqué sur le site', 'assistant'],
     !site.email && !site.phone && ['Le site n’a ni téléphone ni e-mail', 'site'],
-    miss(products, (p) => !p.image, 'produit sans photo', 'produits sans photo', 'produits/sans-photo'), miss(products, (p) => !p.description, 'produit sans description', 'produits sans description', 'produits/sans-texte'),
-    miss(categories, (c) => !products.some((p) => p.category === c.id), 'catégorie sans produit', 'catégories sans produit', 'categories/vides'), miss(categories, (c) => !c.text, 'catégorie sans texte pour Google', 'catégories sans texte pour Google', 'categories/sans-texte'),
+    counts.noPhoto > 0 && [n(counts.noPhoto, 'produit sans photo', 'produits sans photo'), 'produits/sans-photo'], counts.noText > 0 && [n(counts.noText, 'produit sans description', 'produits sans description'), 'produits/sans-texte'], counts.noPrice > 0 && [n(counts.noPrice, 'produit sans prix', 'produits sans prix'), 'produits/sans-prix'],
+    miss(categories, (c) => !c.n, 'rayon sans produit', 'rayons sans produit', 'categories'), miss(categories, (c) => !c.hasText, 'rayon sans texte pour Google', 'rayons sans texte pour Google', 'categories'),
     miss(brands, (b) => !b.image, 'marque sans logo', 'marques sans logo', 'marques/sans-logo'), miss(agencies, (a) => !a.address, 'agence sans adresse', 'agences sans adresse', 'agences/sans-adresse'), miss(agencies, (a) => !onMap(a), 'agence absente de la carte', 'agences absentes de la carte', 'agences/sans-position'),
   ].filter(Boolean);
 
@@ -84,8 +84,8 @@ export default function Dashboard({ filter }) {
       <section className="card"><h2>À décider</h2>{decide.length ? <ul className="links">{decide.map(([text, why, to]) => <li key={text}><a href={`#${to}`}><span><strong>{text}</strong><small>{why}</small></span><I id="chevron-right" /></a></li>)}</ul> : <p className="soft">Rien d’urgent. Les conseils apparaissent ici quand les demandes arrivent.</p>}</section>
     </div>
     <div className="cards">
-      <section className="card"><h2>Produits les plus demandés</h2><p className="soft">Nombre de demandes qui contiennent le produit.</p><Bars empty="Aucun produit demandé sur cette période." rows={s.topProducts.slice(0, 8).map((p) => ({ name: p.product.name, count: p.count, detail: `${n(p.qty, 'appareil', 'appareils')} au total`, href: '#produits' }))} /></section>
-      <section className="card"><h2>Rayons les plus demandés</h2><p className="soft">Nombre de demandes qui touchent le rayon.</p><Bars empty="Aucun rayon demandé sur cette période." rows={s.topCategories.slice(0, 8).map((c) => ({ name: c.category.name, count: c.count, detail: `${c.before} sur la période d’avant`, href: '#categories' }))} /></section>
+      <section className="card"><h2>Produits les plus demandés</h2><p className="soft">Nombre de demandes qui contiennent le produit.</p><Bars empty="Aucun produit demandé sur cette période." rows={s.topProducts.slice(0, 8).map((p) => ({ key: p.id, name: p.name, count: p.count, detail: `${n(p.qty, 'appareil', 'appareils')} au total`, href: `#produits/${p.id}` }))} /></section>
+      <section className="card"><h2>Rayons les plus demandés</h2><p className="soft">Nombre de demandes qui touchent le rayon.</p><Bars empty="Aucun rayon demandé sur cette période." rows={s.topCategories.slice(0, 8).map((c) => ({ name: c.category.name, count: c.count, detail: `${c.before} sur la période d’avant`, href: `#categories/${c.category.id}` }))} /></section>
       <div className="stack">
       <section className="card"><h2>Où en sont les demandes</h2><p className="soft">Demandes de la période, par statut.</p><Bars rows={s.pipeline.map((p) => ({ name: STATUS[p.status], count: p.count, detail: p.status === 'nouvelle' ? 'Pas encore chiffrées' : money(p.amount), href: `#demandes${{ nouvelle: '', devis: '/devis', gagnee: '/gagnees', perdue: '/perdues' }[p.status]}` }))} /></section>
       <section className="card"><h2>En attente de réponse</h2>

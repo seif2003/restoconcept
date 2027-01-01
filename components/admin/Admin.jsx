@@ -3,7 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Assistant from './Assistant';
 import Dashboard from './Dashboard';
 import List, { LISTS } from './Lists';
+import Products from './Products';
 import Requests from './Requests';
+import Sections from './Sections';
 import Site from './Site';
 import { Confirm, Ctx, I } from './ui';
 import { isNews } from '@/lib/stats';
@@ -27,7 +29,7 @@ function Login({ again, done, api }) {
         try { await api('POST', '/api/login', { password: e.target.password.value }); await done(); } catch (err) { setFailed(err.message); }
         setBusy(false);
       }}>
-        <h1 id="login-title">Back office</h1>{again && <p className="soft">Votre session a expiré. Reconnectez-vous : vos modifications sont toujours là.</p>}
+        {!again && <img className="login-logo" src="/img/restoconcept-logo.webp" alt="Restoconcept" />}<h1 id="login-title">Back office</h1>{again && <p className="soft">Votre session a expiré. Reconnectez-vous : vos modifications sont toujours là.</p>}
         <label className="f"><span>Mot de passe</span><input type="password" name="password" required autoFocus autoComplete="current-password" /></label>
         {failed && <p className="bad" role="alert">{failed}</p>}<button className="b main" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
       </form>
@@ -39,6 +41,8 @@ export default function Admin() {
   const [store, setStore] = useState(null);
   const [saved, setSaved] = useState(''); // JSON of what the server holds
   const [quotes, setQuotes] = useState([]);
+  const [tree, setTree] = useState([]);
+  const [counts, setCounts] = useState({});
   const [hasKey, setHasKey] = useState(true);
   const [locked, setLocked] = useState(false);
   const [broken, setBroken] = useState('');
@@ -57,8 +61,8 @@ export default function Admin() {
     return out;
   }, []);
   const load = useCallback(async (onlyQuotes) => {
-    const { quotes: q, hasKey: k, ...doc } = await api('GET', '/api/admin/store');
-    setQuotes(q); setHasKey(k); setLocked(false); setError('');
+    const { doc, quotes: q, tree: t, counts: c, hasKey: k } = await api('GET', '/api/admin/store');
+    setQuotes(q); setTree(t); setCounts(c); setHasKey(k); setLocked(false); setError('');
     if (!onlyQuotes) { setStore(doc); setSaved(JSON.stringify(doc)); }
   }, [api]);
 
@@ -88,10 +92,10 @@ export default function Admin() {
   if (!store) return <main className="bo wait">{login || <p>{broken || 'Chargement…'}</p>}</main>;
 
   const [section, filter = ''] = hash.split('/');
-  const Page = { demandes: Requests, site: Site, assistant: Assistant }[section] || (LISTS[section] ? List : Dashboard);
+  const Page = { demandes: Requests, produits: Products, categories: Sections, site: Site, assistant: Assistant }[section] || (LISTS[section] ? List : Dashboard);
   const waiting = quotes.filter((q) => q.status === 'nouvelle' && !isNews(q)).length;
   const at = Page === Dashboard ? 'accueil' : section;
-  const value = { store, saved, quotes, setQuotes, hasKey, api, dirty, saving, save, error, update: (key, fn) => setStore((s) => ({ ...s, [key]: fn(s[key]) })), notify: (text, undo) => setNotice({ text, undo }) };
+  const value = { store, saved, tree, setTree, counts, load, quotes, setQuotes, hasKey, api, dirty, saving, save, error, update: (key, fn) => setStore((s) => ({ ...s, [key]: fn(s[key]) })), notify: (text, undo) => setNotice({ text, undo }) };
   return (
     <Ctx.Provider value={value}>
       <div className="bo shell">
