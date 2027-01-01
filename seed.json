@@ -1,0 +1,2023 @@
+{
+  "site": {
+    "logo": "/img/restoconcept-logo.webp",
+    "mainColor": "#393e87",
+    "accentColor": "#ffe40e",
+    "brand": "Restoconcept",
+    "tagline": "Matériel de cuisine professionnelle, poste par poste.",
+    "intro": "Choisissez votre matériel, composez votre liste, recevez un devis.",
+    "phone": "+33 7 60 08 41 60",
+    "whatsapp": "+33 7 60 08 41 60",
+    "email": "france@restoconcept.com",
+    "address": "",
+    "currency": "DT",
+    "featured": "cafe-2g",
+    "spotlight": "petrin-30",
+    "slogan": "À votre service depuis 1988",
+    "facebook": "https://www.facebook.com/restoconcept1/",
+    "youtube": "https://www.youtube.com/user/restoconcept",
+    "seoTitle": "Matériel de cuisine professionnelle et CHR",
+    "seoText": "Matériel CHR pour restaurants, boulangeries, pizzerias, snacks et hôtels : froid, cuisson, lavage, inox et plus de 300 marques. Composez votre liste et recevez un devis."
+  },
+  "chatbot": {
+    "enabled": true,
+    "name": "Le Chef de rang",
+    "model": "gpt-4.1-mini",
+    "welcome": "Bonjour ! Dites-moi quel établissement vous équipez et combien de couverts vous servez. Je vous aide à choisir le matériel.",
+    "suggestions": "J'ouvre une pizzeria de 40 couverts\nQuel froid pour un petit café ?\nGaz ou électrique pour la cuisson ?",
+    "instructions": "Tu es le conseiller d'une boutique de matériel de cuisine professionnelle. Réponds dans la langue du client, en trois phrases courtes au maximum sauf s'il demande du détail. Pose une seule question à la fois pour comprendre son besoin : type d'établissement, nombre de couverts, place disponible, énergie (gaz ou électricité). Recommande ensuite un à trois produits du catalogue en expliquant ton choix. Reste sur le sujet de l'équipement de cuisine."
+  },
+  "categories": [
+    {
+      "id": "boulangerie",
+      "name": "Boulangerie & pâtisserie",
+      "items": "fours à soles, pétrins, étuves",
+      "subs": "Four Boulangerie - Four Pâtisserie\nPétrin boulangerie\nBatteur de boulangerie\nFaçonneuse Boulangerie\nDiviseuses et Bouleuses\nFermentation\nTrancheuse a pain\nRepose pâtons / Balancelles\nChariots et armoires parisiens\nAccessoires boulangerie\nRefroidisseur d'eau\nLaminoir à pâte\nVitrine boulangerie et pâtisserie\nArmoire frigorifique pâtisserie\nTour 600 x 400\nSurgélateur Conservateur\nBalance\nMachine à croissant\nFonceuses à tartes\nDoseuse\nCuiseur-mélangeur pour pâtisserie\nLigne de production de croissants industriels\nDresseuse Pâtisserie\nLigne de production de pains\nBroyeur de pain\nTamiseur de Farine\nAutre materiel boulangerie\nRéchaud fourneaux à poser\nRaffineuse a rouleaux\nGroupe Électrogène\nFermenteur à levain\nDoseur d'eau\nPlans\nConcept Boulangerie\nMachine Multifonction Pâtissière",
+      "path": "/boulangerie-patisserie/c467.aspx",
+      "title": "Matériel de boulangerie et pâtisserie professionnel",
+      "text": "Fours à soles ou ventilés, pétrins à spirale, batteurs, diviseuses, façonneuses et chambres de fermentation : ce rayon suit le trajet de la pâte, du pétrissage à la cuisson. Pour bien dimensionner votre fournil, partez du nombre de kilos de farine travaillés par jour, du format de vos plaques (600 x 400 ou 400 x 800) et de la puissance électrique disponible. Décrivez-nous votre production et nous vous proposons un ensemble cohérent."
+    },
+    {
+      "id": "chocolat",
+      "name": "Chocolaterie",
+      "items": "tempéreuses, fontaines, enrobeuses",
+      "subs": "Broyeurs à billes pour chocolat et fruits secs\nTempéreuse à chocolat\nFontaines à chocolat\nMachine d'enrobage de chocolat\nMachines moulage de chocolat\nVitrines réfrigérées à chocolat\nArmoire positive à chocolat\nBroyeur de fruits secs\nMoulins à pâte de fruits secs, cacao et chocolat\nTamiseuse et filtre à chocolat",
+      "path": "/materiel-de-chocolaterie/c3368.aspx",
+      "title": "Matériel de chocolaterie professionnel",
+      "text": "Tempéreuses, fontaines, enrobeuses, machines de moulage et broyeurs pour fruits secs : de quoi travailler le chocolat à l’atelier comme en boutique. Le choix se fait surtout sur la capacité de la cuve, la précision du maintien en température et le temps de changement entre noir, lait et blanc. Pensez aussi aux vitrines et armoires réglées pour le chocolat, qui craint l’humidité autant que la chaleur."
+    },
+    {
+      "id": "pizza",
+      "name": "Pizzeria",
+      "items": "fours, saladettes, façonneuses",
+      "subs": "Saladette Pizzeria & Table Prépa\nFour à pizza\nPétrin à pizza\nFaçonneuse / Formeuse\nDiviseuses Bouleuses à Pizza\nMeuble a pizza\nMeuble de préparation réfrigéré\nTrancheuse\nKit réfrigéré à poser\nPlaques chauffantes\nAccessoires pizza\nCoupe-légumes et Râpes à Fromage pour Pizzerias\nRobots Blixers\nArrière-bar réfrigéré\nVitrine chauffante\nAppareil à panini\nAppareils à raclettes\nCoupe-tomate pour Pizzeria\nPack matériel pizzeria\nTamis automatique\nCutter Cuisine : Idéal Sauces & Garnitures\nConcept Restaurant\nMixeur plongeant\nRâpe à fromage",
+      "path": "/materiel-de-pizzeria/c101.aspx",
+      "title": "Matériel de pizzeria : fours, pétrins, saladettes",
+      "text": "Four électrique, à gaz ou à bois, pétrin, diviseuse-bouleuse, façonneuse et meuble de préparation réfrigéré : l’essentiel d’une pizzeria, sur place ou à emporter. Comptez le nombre de pizzas à sortir pendant l’heure de pointe et leur diamètre : ce sont eux qui fixent la taille du four. Le meuble à pizza et la saladette se choisissent ensuite selon le nombre de garnitures et la place devant le plan de travail."
+    },
+    {
+      "id": "snack",
+      "name": "Fast-food",
+      "items": "friteuses, toasters, kebab",
+      "subs": "Matériel à kebab\nFriteuse\nPlancha - Plaque à snacker\nToaster Fast-Food & Snacking\nMeuble réfrigéré de préparation\nBain marie\nFour\nSaladette réfrigérée\nRotissoire\nCuisseur a pates\nArmoire chauffante\nCoupe-légumes\nHachoirs à viande\nTrancheuses pour Fast-Food\nÉplucheuses à pommes de terre\nMarinateurs\nCoupe-légumes Fast-Food\nVitrine à Tapas\nFour Tandoori\nPlaque induction\nVitrine d'exposition Neutre\nVitrine chauffante pour frites\nVitrine chauffante pour poulet\nVitrine chaude pour hamburger\nVitrine de comptoir\nAccessoire fast food\nMeuble de rangement\nTable à paner\nForain\nTamis automatique\nCutter Cuisine : Émulsions & Débit Rapide\nMixeur plongeant\nPompe a sauce\nChauffe saucisse - Chauffe pain\nLave Moules\nPresse à steak haché et Hamburger\nCoffre maintien chaud\nPack Fast Food\nConcept Fast food\nCoupe frites manuel\nMixeur Bras Plongeant a Immersion\nDécoupe Bagel\nBin Passe Chauffant\nChariot multi snack\nFood truck restaurant\nDéshydrateur aliments\nLaveuse à légumes\nEssoreuses à légumes\nMachines de Cuisson Mixage Fast-Food",
+      "path": "/fast-food/c469.aspx",
+      "title": "Matériel de fast-food et snacking professionnel",
+      "text": "Friteuses, planchas, toasters, machines à kebab, bains-marie et vitrines chauffantes pour servir vite sans baisser en qualité. Dans un petit local, regardez d’abord la puissance totale, l’extraction et la largeur de chaque appareil posé. Une friteuse se choisit au volume d’huile et au temps de remontée en température, pas seulement au nombre de paniers."
+    },
+    {
+      "id": "boucherie",
+      "name": "Boucherie & charcuterie",
+      "items": "trancheuses, hachoirs, sous-vide",
+      "subs": "Hachoir à viande\nPreparation sous vide\nTrancheuse à jambon\nRôtissoire\nBalance inox\nReconstitueur de viande et presse à steak inox\nPoussoir à viande et poussoir à saucisse\nCutter boucherie\nMélangeur à viandes\nVitrine réfrigérée boucherie\nScie à os\nBillot de boucher\nArmoire de maturation Viande\nStérilisateur de couteaux",
+      "path": "/boucherie-charcuterie/c226.aspx",
+      "title": "Matériel de boucherie et charcuterie professionnel",
+      "text": "Trancheuses, hachoirs, scies à os, poussoirs, machines sous vide, vitrines et armoires de maturation pour le laboratoire et la vente. Le débit horaire, le diamètre de lame et la facilité de démontage pour le nettoyage sont les trois critères à comparer. Indiquez-nous vos volumes et votre type de découpe pour obtenir une sélection adaptée."
+    },
+    {
+      "id": "cuisson",
+      "name": "Cuisson",
+      "items": "fourneaux, fours mixtes, planchas",
+      "subs": "Coupe-légumes pro pour Cuisine et Collectivité\nCuisson gamme 900\nFourneaux de cuisine\nChafing Dish\nMarmites et Sauteuses\nFriteuse électrique - Friteuse Gaz\nFours\nCuiseur à pâtes\nPlaque à snacker / Clam / Grill\nToasters et Appareils de Toastage\nChariot de maintien en température\nFumoir inox\nChauffe plats et assiettes\nChariot Chauffe plats et assiettes\nSalamandre\nTamis automatique\nCuiseurs à crème\nPompe à sauce\nFour Tandoori\nMélangeurs Cuiseurs Inox\nCuiseurs sous-vide basse temperature\nChauffe-aliments & ponts chauffants\nChauffe-sauce",
+      "path": "/cuisson/c868.aspx",
+      "title": "Matériel de cuisson professionnel pour restaurant",
+      "text": "Fourneaux, fours mixtes, planchas, friteuses, sauteuses, marmites et salamandres pour composer une ligne de cuisson complète. Commencez par l’énergie disponible, gaz ou électricité, puis par la profondeur de gamme (600, 700 ou 900) et le nombre de couverts par service. Un four mixte peut remplacer plusieurs appareils quand la place manque sous la hotte."
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "items": "cuiseurs, machines à pâtes",
+      "subs": "Cuiseur à pâtes\nMachine à pâtes fraiches\nStation Pasta\nMeuble pasta",
+      "path": "/materiel-pasta/c2417.aspx",
+      "title": "Matériel à pâtes : cuiseurs et machines à pâtes",
+      "text": "Cuiseurs à pâtes, machines à pâtes fraîches, stations et meubles pasta pour un restaurant italien, un comptoir à emporter ou un laboratoire. Le nombre de paniers détermine combien de commandes partent en même temps. Pour la pâte fraîche, comparez la production horaire et les formats de moules proposés."
+    },
+    {
+      "id": "asiatique",
+      "name": "Cuisine asiatique",
+      "items": "woks, cuiseurs à riz, vapeur",
+      "subs": "Vitrine à sushi\nVitrine à sushi service libre\nRéchaud Wok\nWok\nFourneau Wok\nTeppan Yaki\nCuiseur à Riz\nGrill a brochettes japonaise\nFour pour Canard Laqué",
+      "path": "/asiatique/c294.aspx",
+      "title": "Matériel de cuisine asiatique : woks, sushi, teppanyaki",
+      "text": "Woks et fourneaux wok, vitrines à sushi, plaques teppanyaki, cuiseurs à riz et fours à canard laqué. La cuisson au wok demande une forte puissance de gaz et une extraction adaptée : vérifiez ces deux points avant de choisir le nombre de feux. Pour le froid, une vitrine à sushi se choisit selon sa longueur et le mode de service, au comptoir ou en libre-service."
+    },
+    {
+      "id": "froid",
+      "name": "Froid",
+      "items": "armoires, tables réfrigérées, cellules",
+      "subs": "Chambre Froide\nSoubassement Réfrigéré\nSaladette réfrigérée\nVitrine Réfrigérée Horizontale\nArmoire Réfrigérée Porte Pleine\nCellule de refroidissement\nArmoire réfrigérée vitrée\nVitrine réfrigérée verticale\nRefroidisseur de boissons\nPièces détachées\nKit réfrigéré à poser\nArrière-bar réfrigéré\nTable réfrigérée avec évier\nTable réfrigérée Positif\nTable réfrigérée Négatif\nRéfrigérateur/Congélateur mural de supermarché\nVitrine spécial super marché\nRéfrigérateur/Congélateur bahut de supermarché\nIlot Réfrigéré\nContainer de Déchets réfrigéré\nCuve de refroidissement\nGivreur de verre\nCongélateur coffre\nFontaines réfrigérées et refroidisseurs\nPlan réfrigéré drop-in",
+      "path": "/froid/c232.aspx",
+      "title": "Matériel frigorifique : armoires, tables et vitrines",
+      "text": "Armoires réfrigérées, tables, saladettes, vitrines, cellules de refroidissement, congélateurs et chambres froides. Distinguez le stockage, qui demande du volume, de la mise en place, qui demande du froid à portée de main. Comparez la plage de température, le format des grilles ou bacs GN et la température ambiante supportée : une cuisine chaude fait travailler un groupe bien plus qu’une réserve."
+    },
+    {
+      "id": "glace",
+      "name": "Glaces",
+      "items": "turbines, vitrines, pasteurisateurs",
+      "subs": "Turbine a glace\nPasto-Turbines\nMachine a glace italienne\nPastocuiseur\nPasteurisateur\nRefroidisseur mélangeur\nMachine a chantilly\nSorbetière\nMachine Ice Roll\nMachine de fabrication bâtonnets\nFreezer en Continu à Glace\nVitrine à créme glacée modèle de table\nVitrine a glace\nArmoire-Glacier\nBacs à glaçes\nConcept Gelaterie\nFood truck glace\nSurgélateur à glace\nDrop in pour crème glacée",
+      "path": "/materiel-a-glace/c2257.aspx",
+      "title": "Matériel à glace : turbines, vitrines, machines",
+      "text": "Turbines, pasteurisateurs, machines à glace italienne, sorbetières et vitrines pour glacier, restaurant ou point de vente saisonnier. La production par heure et la taille d’un cycle guident le choix de la turbine, le nombre de parfums celui de la vitrine. Précisez si la machine sera posée sur un comptoir ou au sol, et si vous disposez d’une arrivée d’eau."
+    },
+    {
+      "id": "buanderie",
+      "name": "Buanderie",
+      "items": "lave-linge, séchoirs, repassage",
+      "subs": "Machine a laver\nSèche linge\nRepasseuses\nSécheuses Repasseuses\nLaveuses-Sécheuses\nChariots buanderie",
+      "path": "/buanderie/c1980.aspx",
+      "title": "Matériel de buanderie : lave-linge et séchoirs pro",
+      "text": "Lave-linge, sèche-linge, repasseuses et chariots pour hôtels, restaurants, collectivités et laveries. Calculez la charge à partir du poids de linge par jour et du nombre de rotations possibles. Regardez aussi le mode de chauffage, le raccordement et l’évacuation de l’air avant de réserver l’emplacement."
+    },
+    {
+      "id": "lavage",
+      "name": "Lave-vaisselle",
+      "items": "lave-vaisselle, lave-verres, plonges",
+      "subs": "Adoucisseur d’eau\nChariot inox et porte assiette\nLave vaisselle\nLave vaisselle à capot\nLave vaisselle à traction\nLave verre\nLave batterie\nPolisseuse à couverts\nOsmoseur\nPanier pour lave verres et lave vaisselle\nTable de triage inox",
+      "path": "/lave-vaisselle/c233.aspx",
+      "title": "Lave-vaisselle professionnel, lave-verres et plonge",
+      "text": "Lave-verres, lave-vaisselle frontal, à capot ou à traction, lave-batterie, adoucisseurs et tables de tri. Partez du nombre de paniers à laver pendant le coup de feu : un modèle à capot convient souvent dès que la plonge devient un poste à part entière. La dureté de l’eau compte autant que la machine : un adoucisseur protège les résistances et évite les traces sur les verres."
+    },
+    {
+      "id": "ventilation",
+      "name": "Ventilation",
+      "items": "hottes, moteurs, filtres",
+      "subs": "Hottes\nGroupes Extraction\nCoffret électrique\nGroupes extraction filtrants /Charbon actif\nVariateur\nArmature d'éclairage\nVentilateur de tuyau\nGénérateurs d'ozone",
+      "path": "/ventilation/c1002.aspx",
+      "title": "Hottes et ventilation de cuisine professionnelle",
+      "text": "Hottes murales ou centrales, caissons et groupes d’extraction, filtres, variateurs et éclairage. Le débit se calcule selon les appareils placés dessous et la longueur de la gaine, et l’air extrait doit être compensé. Envoyez-nous le plan de votre ligne de cuisson et le trajet prévu jusqu’à l’extérieur pour une étude adaptée."
+    },
+    {
+      "id": "preparation",
+      "name": "Matériel inox",
+      "items": "tables, plonges, étagères",
+      "subs": "Produits d'hygiène sanitaire\nPlonge inox\nTables de travail inox\nMeuble bas inox\nÉtagère de chef\nPlacard mural inox\nArmoire Inox\nPlan de travail\nÉtagère murale inox\nÉtagère de rangement\nPoubelle snack fast food\nBacs Inox\nTable de préparation viandes/poisson/légumes\nTable à tiroir\nTable armoire tiroirs et portes coulissantes\nTable Armoire angulaire\nArmoire murale angulaire\nSoubassement inox\nElément neutre\nContainer de Déchets réfrigéré\nFeuille inox\nDestructeur d'insecte\nStérilisateur de couteaux\nDistributeur de papier hygiénique\nSèche-mains muraux\nLave mains inox\nChariot Echelle boulangerie\nCaniveaux de sol\nSèche-cheveux mural\nÉchelle murale\nSèche-couches\nChariot sèche-couches\nRoues inox\nSupport inox",
+      "path": "/materiel-inox/c67.aspx",
+      "title": "Matériel inox : tables, plonges, étagères, placards",
+      "text": "Tables de travail, plonges, lave-mains, étagères, armoires, chariots et bacs inox pour équiper la cuisine autour des machines. Mesurez l’espace entre les appareils, la profondeur de circulation et la hauteur des prises avant de choisir les longueurs. Un dosseret protège le mur, une étagère basse gagne du rangement, des roulettes facilitent le nettoyage."
+    },
+    {
+      "id": "bar",
+      "name": "Bar & cocktail",
+      "items": "machines à café, glaçons, mixeurs",
+      "subs": "Machines à jus et à boissons\nArrière-bar réfrigéré\nMachine à glaçon\nMachine à café\nMoulin à café\nVitrine chauffante\nChariot Cafeteria\nVitrine d'exposition Neutre\nVitrine à Tapas\nVitrine réfrigérée pour bouteille d'alcool\nCave à vin\nStation Cocktail\nBroyeur a glacons\nPercolateur de distribution\nMeuble machine à café\nShaker\nMixeur - Blender\nDistributeur de céréales\nConcept Café\nConcept Lounge\nFood truck café\nCombinés presse agrumes\nTorréfacteur de café et fruits secs\nPompe à sauce",
+      "path": "/bar-cocktail/c710.aspx",
+      "title": "Matériel de bar, café et cocktail professionnel",
+      "text": "Machines à café, moulins, machines à glaçons, arrière-bars réfrigérés, mixeurs, centrifugeuses et stations à cocktail. Le nombre de cafés à l’heure de pointe donne le nombre de groupes, la consommation de glace donne la production journalière de la machine à glaçons. Gardez de la place pour l’adoucisseur et le moulin, souvent oubliés sur les plans."
+    },
+    {
+      "id": "crepes",
+      "name": "Crêpes & gaufres",
+      "items": "crêpières, gaufriers",
+      "subs": "Crêpière\nGaufrier\nCrêpière automatique\nChauffe nutella\nGaufrier pour cornet de glace\nChariot à crêpes et Gaufriers\nGaufrier Bubble Waffle\nAppareil à poffertjes / chariot à poffertje\nDistributeur de pâtes",
+      "path": "/crepiere-gaufrier/c1654.aspx",
+      "title": "Crêpière et gaufrier professionnels",
+      "text": "Crêpières électriques ou à gaz, simples ou doubles, gaufriers, bubble waffle, chauffe-pâtes à tartiner et chariots. Le gaz convient aux emplacements mobiles, l’électrique à un comptoir fixe. Pour un débit élevé, deux plaques indépendantes valent mieux qu’une seule grande : l’une cuit pendant que l’autre se garnit."
+    },
+    {
+      "id": "caisse",
+      "name": "Caisse enregistreuse",
+      "items": "caisses, tiroirs, imprimantes",
+      "subs": "Monnayeurs automatiques\nCaisse Tactile\nBorne self service\nMeuble de caisse",
+      "path": "/caisse-enregistreuse/c1113.aspx",
+      "title": "Caisse enregistreuse tactile pour restaurant",
+      "text": "Caisses tactiles, bornes de commande, monnayeurs automatiques et meubles de caisse pour restaurants, boulangeries et commerces. Listez d’abord vos besoins : prise de commande à table, impression en cuisine, encaissement multi-postes, suivi des stocks. Vérifiez aussi la conformité exigée dans votre pays avant de choisir le logiciel."
+    },
+    {
+      "id": "industriel",
+      "name": "Machines industrielles",
+      "items": "lignes, pétrins et fours grand volume",
+      "subs": "Machine pour frites surgelées automatique\nMachine Chips Auto 50-100 kg/h\nBroyeur Moulin\nMachine d'emballage\nPompes de transfert de liquides",
+      "path": "/machine-industrielle/c2414.aspx",
+      "title": "Machines industrielles agroalimentaires",
+      "text": "Lignes de production, machines d’emballage, broyeurs, pompes de transfert et équipements de grande capacité pour ateliers et usines. Ces projets se chiffrent à partir d’une cadence, d’un produit et d’un plan d’implantation. Transmettez-nous ces trois éléments avec les énergies disponibles sur site."
+    },
+    {
+      "id": "maritime",
+      "name": "Fret maritime",
+      "items": "Afrique, DOM-TOM, Asie",
+      "subs": "Afrique\nDom - tom\nASIA",
+      "path": "/frais-de-port-maritime/c2775.aspx",
+      "title": "Fret maritime : export de matériel de cuisine",
+      "text": "Expédition de votre équipement vers l’Afrique, les DOM-TOM ou l’Asie, en groupage ou en conteneur complet. Le coût dépend du volume emballé, du port d’arrivée et des formalités à la charge de chacun. Indiquez votre liste de matériel et la ville de destination pour recevoir une estimation de transport."
+    },
+    {
+      "id": "buffet",
+      "name": "Buffet & self-service",
+      "items": "bains-marie, chafing dishes, vitrines",
+      "subs": "Buffet bain marie\nBain marie\nVitrines Self-Service à Poser : Neutre\nPrésentoirs Chauffants (Snacking & Boulangerie)\nSelf-service mural sur roulette\nSelf-service central 4 faces sur roulettes\nVitrines Self-Service à Poser : Froid\nSelf-service sur pied fixe\nVitrine Chauffante Drop-In",
+      "path": "/buffet-self-service/c2303.aspx",
+      "title": "Buffet et self-service : bains-marie, vitrines",
+      "text": "Buffets chauds ou réfrigérés, bains-marie, présentoirs et vitrines en libre-service pour hôtels, cantines et traiteurs. Définissez le nombre de bacs GN à présenter et le sens de circulation des clients : mural pour un petit espace, central pour servir des deux côtés. Les modèles à encastrer s’intègrent dans un meuble existant."
+    },
+    {
+      "id": "medical",
+      "name": "Médical & pharmacie",
+      "items": "réfrigérateurs à température contrôlée",
+      "subs": "Armoire médicale\nEquipment Neutre Medical\nCellule de refroidissement médicale\nAscenseurs et civières\nTables Anatomiques",
+      "path": "/medicale-et-pharmaceutique/c3066.aspx",
+      "title": "Réfrigérateur médical et matériel pour pharmacie",
+      "text": "Armoires réfrigérées pour médicaments, mobilier neutre, cellules de refroidissement et équipements pour pharmacies, laboratoires et établissements de santé. La stabilité de la température, l’alarme et l’enregistrement des relevés passent avant le volume. Précisez-nous les normes que votre établissement doit respecter."
+    },
+    {
+      "id": "location",
+      "name": "Location",
+      "items": "matériel pour événement ou saison",
+      "subs": "",
+      "path": "/location/c3555.aspx",
+      "title": "Location de matériel de cuisine professionnelle",
+      "text": "Louer du matériel de cuisine répond à un événement, à une saison ou à un remplacement pendant une panne. Donnez-nous les dates, le lieu, le nombre de repas et l’énergie disponible sur place. Nous vous indiquons les appareils disponibles et les conditions de transport et de reprise."
+    },
+    {
+      "id": "occasion",
+      "name": "Occasion",
+      "items": "matériel révisé",
+      "subs": "Matériel Boulangerie-Pâtisserie d'occasion\nÉquipement restauration et préparation occasion\nMachine à glace occasion\nMatériel Froid Occasion\nFour Mixte Occasion\nFour Tunnel Occasion\nMatériel Pizzeria Occasion\nWok Asiatique\nMatériel de Boucherie occasion\nMachine à pâtes occasion\nBalances d'Occasion\nMachine à café occasion\nMatériel de lavage et nettoyage occasion\nMateriel occasion divers\nÉtiqueteuse Industrielle d'Occasion\nMatériel de manutention et de levage\nTransformateur\nMachine d'emballage occasion\nMachine outils\nVentilation occasion\nGroupe électrogène d'occasion\nFroid Industriel Occasion",
+      "path": "/materiel-occasion/c2841.aspx",
+      "title": "Matériel de cuisine professionnel d’occasion",
+      "text": "Fours, pétrins, froid, trancheuses, machines à café ou lignes de lavage : l’occasion permet d’équiper un établissement avec un budget réduit. Demandez l’année, l’état des pièces d’usure et la disponibilité des pièces détachées. Vous renouvelez votre cuisine ? Nous étudions aussi la reprise de votre ancien matériel."
+    },
+    {
+      "id": "stock",
+      "name": "Produits en stock",
+      "items": "disponible sans attendre",
+      "subs": "",
+      "path": "/produits-en-stock/c3362.aspx",
+      "title": "Matériel de cuisine professionnelle en stock",
+      "text": "Une panne, une ouverture avancée, un appareil à remplacer : ce rayon regroupe le matériel disponible sans délai de fabrication. Le stock évolue, alors contactez-nous avec le type d’appareil, les dimensions maximales et votre ville pour connaître les disponibilités du moment."
+    }
+  ],
+  "sectors": [
+    {
+      "name": "une pizzeria",
+      "categories": [
+        "pizza",
+        "froid",
+        "lavage"
+      ]
+    },
+    {
+      "name": "un restaurant",
+      "categories": [
+        "cuisson",
+        "froid",
+        "preparation",
+        "lavage"
+      ]
+    },
+    {
+      "name": "une boulangerie",
+      "categories": [
+        "boulangerie",
+        "froid"
+      ]
+    },
+    {
+      "name": "un fast-food",
+      "categories": [
+        "snack",
+        "froid",
+        "lavage"
+      ]
+    },
+    {
+      "name": "une boucherie",
+      "categories": [
+        "boucherie",
+        "froid"
+      ]
+    },
+    {
+      "name": "un café",
+      "categories": [
+        "bar",
+        "lavage",
+        "froid"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "title": "Livraison",
+      "text": "Nous livrons sur votre chantier ou dans votre établissement, à la date convenue."
+    },
+    {
+      "title": "Installation",
+      "text": "Raccordement, mise en route et prise en main avec votre équipe."
+    },
+    {
+      "title": "Service après-vente",
+      "text": "Un interlocuteur unique pour les pièces, les réglages et les pannes."
+    },
+    {
+      "title": "Financement",
+      "text": "Étalez votre équipement : demandez une solution de leasing avec votre devis."
+    },
+    {
+      "title": "Export maritime",
+      "text": "Expédition de votre matériel en conteneur, avec un devis de transport."
+    },
+    {
+      "title": "Location",
+      "text": "Du matériel pour un événement, une saison ou un dépannage."
+    },
+    {
+      "title": "Occasion et reprise",
+      "text": "Achetez du matériel révisé ou faites reprendre le vôtre."
+    },
+    {
+      "title": "Aide aux subventions",
+      "text": "Nous vous orientons vers les aides possibles pour votre équipement."
+    }
+  ],
+  "products": [
+    {
+      "id": "armoire-2p",
+      "name": "Armoire réfrigérée 2 portes",
+      "category": "froid",
+      "description": "Le stockage principal d’une cuisine de restaurant, avec grilles GN 2/1 réglables.",
+      "specs": "1 400 L · 0 à +8 °C · inox",
+      "price": null,
+      "image": "/img/armoire-2p.webp"
+    },
+    {
+      "id": "table-froid",
+      "name": "Table réfrigérée 3 portes",
+      "category": "froid",
+      "description": "Un plan de travail et un frigo dans la même emprise au sol.",
+      "specs": "180 cm · 0 à +8 °C · plan inox",
+      "price": null,
+      "image": "/img/table-froid.webp"
+    },
+    {
+      "id": "cellule-5",
+      "name": "Cellule de refroidissement",
+      "category": "froid",
+      "description": "Refroidit ou surgèle vos préparations rapidement après cuisson.",
+      "specs": "5 niveaux GN 1/1",
+      "price": null,
+      "image": "/img/cellule-5.webp"
+    },
+    {
+      "id": "table-inox",
+      "name": "Table de travail avec étagère",
+      "category": "preparation",
+      "description": "Une table stable et facile à nettoyer, avec rangement en partie basse.",
+      "specs": "160 × 70 cm · dosseret",
+      "price": null,
+      "image": "/img/table-inox.webp"
+    },
+    {
+      "id": "fourneau-4",
+      "name": "Fourneau gaz 4 feux sur four",
+      "category": "cuisson",
+      "description": "Quatre feux vifs et un four statique pour le cœur du service.",
+      "specs": "80 cm · four GN 2/1",
+      "price": null,
+      "image": "/img/fourneau-4.webp"
+    },
+    {
+      "id": "four-mixte",
+      "name": "Four mixte vapeur",
+      "category": "cuisson",
+      "description": "Rôtit, cuit vapeur et remet en température dans un seul appareil.",
+      "specs": "6 niveaux GN 1/1 · électrique",
+      "price": null,
+      "image": "/img/four-mixte.webp"
+    },
+    {
+      "id": "plancha",
+      "name": "Plancha gaz",
+      "category": "cuisson",
+      "description": "Une plaque réactive pour viandes, poissons et légumes minute.",
+      "specs": "60 cm · plaque acier",
+      "price": null,
+      "image": "/img/plancha.webp"
+    },
+    {
+      "id": "coupe-leg",
+      "name": "Coupe-légumes électrique",
+      "category": "cuisson",
+      "description": "Tranche, râpe et émince les gros volumes de la mise en place.",
+      "specs": "5 disques · 550 W",
+      "price": null,
+      "image": "/img/coupe-leg.webp"
+    },
+    {
+      "id": "four-soles",
+      "name": "Four à soles",
+      "category": "boulangerie",
+      "description": "Chaleur de sole et de voûte réglables séparément à chaque étage.",
+      "specs": "2 étages · 4 plaques 60 × 40",
+      "price": null,
+      "image": "/img/four-soles.webp"
+    },
+    {
+      "id": "petrin-30",
+      "name": "Pétrin à spirale",
+      "category": "boulangerie",
+      "description": "Pour pâtes à pain, brioche et pizza en production quotidienne.",
+      "specs": "30 L · 2 vitesses",
+      "price": null,
+      "image": "/img/petrin-30.webp"
+    },
+    {
+      "id": "four-pizza",
+      "name": "Four à pizza 2 chambres",
+      "category": "pizza",
+      "description": "Deux chambres indépendantes sur pierre réfractaire.",
+      "specs": "2 × 4 pizzas Ø 33 cm",
+      "price": null,
+      "image": "/img/four-pizza.webp"
+    },
+    {
+      "id": "saladette",
+      "name": "Table à pizza réfrigérée",
+      "category": "pizza",
+      "description": "Garnitures au frais et marbre à portée de main pour garnir vite.",
+      "specs": "2 portes · vitrine 7 bacs",
+      "price": null,
+      "image": "/img/saladette.webp"
+    },
+    {
+      "id": "friteuse",
+      "name": "Friteuse double bac",
+      "category": "snack",
+      "description": "Deux cuves séparées pour ne pas mélanger les goûts.",
+      "specs": "2 × 8 L · électrique",
+      "price": null,
+      "image": "/img/friteuse.webp"
+    },
+    {
+      "id": "toaster",
+      "name": "Toaster convoyeur",
+      "category": "snack",
+      "description": "Pains et buns toastés en continu pendant le coup de feu.",
+      "specs": "350 tranches / heure",
+      "price": null,
+      "image": "/img/toaster.webp"
+    },
+    {
+      "id": "trancheuse",
+      "name": "Trancheuse à jambon",
+      "category": "boucherie",
+      "description": "Coupe régulière de la charcuterie, du fromage et de la viande.",
+      "specs": "Lame Ø 300 mm · affûteur",
+      "price": null,
+      "image": "/img/trancheuse.webp"
+    },
+    {
+      "id": "hachoir",
+      "name": "Hachoir à viande",
+      "category": "boucherie",
+      "description": "Un débit adapté à la boucherie de quartier et au snack.",
+      "specs": "N° 22 · corps inox",
+      "price": null,
+      "image": "/img/hachoir.webp"
+    },
+    {
+      "id": "sous-vide",
+      "name": "Machine sous vide à cloche",
+      "category": "boucherie",
+      "description": "Prolonge la conservation et prépare la cuisson basse température.",
+      "specs": "Barre 30 cm · de table",
+      "price": null,
+      "image": "/img/sous-vide.webp"
+    },
+    {
+      "id": "cafe-2g",
+      "name": "Machine à café 2 groupes",
+      "category": "bar",
+      "description": "Espressos et vapeur sans attente, même à l’heure de pointe.",
+      "specs": "Chaudière 11 L · dosage auto",
+      "price": null,
+      "image": "/img/cafe-2g.webp"
+    },
+    {
+      "id": "glacons",
+      "name": "Machine à glaçons",
+      "category": "bar",
+      "description": "Glaçons pleins pour bar, café et service en salle.",
+      "specs": "40 kg / 24 h · réserve 15 kg",
+      "price": null,
+      "image": "/img/glacons.webp"
+    },
+    {
+      "id": "lv-capot",
+      "name": "Lave-vaisselle à capot",
+      "category": "lavage",
+      "description": "Le rythme d’une plonge de restaurant, sans se baisser.",
+      "specs": "Panier 50 × 50 · 60 paniers / h",
+      "price": null,
+      "image": "/img/lv-capot.webp"
+    },
+    {
+      "id": "lave-verres",
+      "name": "Lave-verres",
+      "category": "lavage",
+      "description": "Compact, pour garder des verres propres derrière le bar.",
+      "specs": "Panier 40 × 40 · sous comptoir",
+      "price": null,
+      "image": "/img/lave-verres.webp"
+    },
+    {
+      "id": "tempereuse",
+      "name": "Tempéreuse à chocolat",
+      "category": "chocolat",
+      "description": "Maintient le chocolat à la bonne température pour mouler et enrober.",
+      "specs": "Cuve inox · de table",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "wok",
+      "name": "Fourneau wok gaz",
+      "category": "asiatique",
+      "description": "Une flamme puissante et concentrée pour saisir très vite.",
+      "specs": "2 feux · inox",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "crepiere",
+      "name": "Crêpière double",
+      "category": "crepes",
+      "description": "Deux plaques indépendantes pour tenir le rythme à la vente.",
+      "specs": "2 plaques rondes",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "bain-marie",
+      "name": "Bain-marie de buffet",
+      "category": "buffet",
+      "description": "Garde les plats chauds et présentables pendant tout le service.",
+      "specs": "4 bacs GN 1/1",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "hotte",
+      "name": "Hotte murale inox",
+      "category": "ventilation",
+      "description": "Capte les fumées et les graisses au-dessus de la ligne de cuisson.",
+      "specs": "Filtres amovibles",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "lave-linge",
+      "name": "Lave-linge professionnel",
+      "category": "buanderie",
+      "description": "Pour le linge de salle, de cuisine et de chambre.",
+      "specs": "Chargement frontal · inox",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "caisse-tactile",
+      "name": "Caisse tactile",
+      "category": "caisse",
+      "description": "Prise de commande et encaissement au comptoir.",
+      "specs": "Écran tactile · imprimante ticket",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "frigo-medical",
+      "name": "Réfrigérateur médical",
+      "category": "medical",
+      "description": "Une température stable et visible pour les produits sensibles.",
+      "specs": "Porte vitrée · froid positif",
+      "price": null,
+      "image": ""
+    },
+    {
+      "id": "ligne-pain",
+      "name": "Ligne de production de pain",
+      "category": "industriel",
+      "description": "Automatise la mise en forme pour les gros volumes.",
+      "specs": "Division · façonnage · convoyage",
+      "price": null,
+      "image": ""
+    }
+  ],
+  "quotes": [],
+  "agencies": [
+    {
+      "name": "Tunisie",
+      "phone": "+216 31 378 087",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "CHR Concept, Espace Happy Days, avenue Sadok Mokaddem, Les Berges du Lac 1, 1053 Tunis",
+      "lat": 36.836,
+      "lng": 10.24
+    },
+    {
+      "name": "France",
+      "phone": "+33 1 34 53 30 14",
+      "whatsapp": "",
+      "email": "questions@restoconcept.com",
+      "address": "160 avenue Charles de Gaulle, 91420 Morangis",
+      "lat": 48.706,
+      "lng": 2.338
+    },
+    {
+      "name": "Belgique",
+      "phone": "+32 23 35 80 01",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "VB Group, 9 avenue Frans van Kalken, 1070 Anderlecht",
+      "lat": 50.83,
+      "lng": 4.29
+    },
+    {
+      "name": "Italie",
+      "phone": "+39 041 804 0022",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "Mondial Equipement SRL, Galleria del Corso 1, 20122 Milano",
+      "lat": 45.465,
+      "lng": 9.195
+    },
+    {
+      "name": "Maroc",
+      "phone": "+212 7 79 34 06 40",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "Chronos Prest, 117 rue Larache, quartier Beauséjour, Casablanca",
+      "lat": 33.573,
+      "lng": -7.62
+    },
+    {
+      "name": "Sénégal",
+      "phone": "",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "Showroom, km 4,5 boulevard du Centenaire, Dakar",
+      "lat": 14.7,
+      "lng": -17.45
+    },
+    {
+      "name": "Cameroun",
+      "phone": "+237 6 89 67 05 59",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "Bepanda, BP 4390, Douala",
+      "lat": 4.06,
+      "lng": 9.74
+    },
+    {
+      "name": "Égypte",
+      "phone": "+20 212 439 25 62",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "Airport Road, 5000 Hurghada",
+      "lat": 27.18,
+      "lng": 33.8
+    },
+    {
+      "name": "Émirats arabes unis",
+      "phone": "+971 50 222 6075",
+      "whatsapp": "",
+      "email": "france@restoconcept.com",
+      "address": "Empire Heights A, Business Bay, Dubai",
+      "lat": 25.187,
+      "lng": 55.27
+    }
+  ],
+  "brands": [
+    {
+      "name": "COMBISTEEL",
+      "image": "/img/marque-comb2.webp"
+    },
+    {
+      "name": "CFI",
+      "image": "/img/marque-cfi2.webp"
+    },
+    {
+      "name": "CASSELIN",
+      "image": "/img/marque-cass2.webp"
+    },
+    {
+      "name": "PAVAILLER",
+      "image": "/img/marque-pavl2.webp"
+    },
+    {
+      "name": "AMM",
+      "image": "/img/marque-amm.webp"
+    },
+    {
+      "name": "La Cimbali",
+      "image": "/img/marque-cim2.webp"
+    },
+    {
+      "name": "MBM",
+      "image": "/img/marque-mbm2.webp"
+    },
+    {
+      "name": "Valentine",
+      "image": "/img/marque-valentine.webp"
+    },
+    {
+      "name": "FERNETO",
+      "image": "/img/marque-ferneto.webp"
+    },
+    {
+      "name": "Bertrand Puma",
+      "image": "/img/marque-ber2.webp"
+    },
+    {
+      "name": "Carimali",
+      "image": "/img/marque-carimali.webp"
+    },
+    {
+      "name": "JAC",
+      "image": "/img/marque-jac.webp"
+    },
+    {
+      "name": "BONGARD",
+      "image": "/img/marque-bon2.webp"
+    },
+    {
+      "name": "CEKY",
+      "image": "/img/marque-cek2.webp"
+    },
+    {
+      "name": "DITO SAMA",
+      "image": "/img/marque-dit2.webp"
+    },
+    {
+      "name": "Sinmag Europe",
+      "image": "/img/marque-sinmag.webp"
+    },
+    {
+      "name": "Sud Forni",
+      "image": "/img/marque-sud-forni.webp"
+    },
+    {
+      "name": "VMI",
+      "image": "/img/marque-vmi2.webp"
+    },
+    {
+      "name": "SAMSUNG",
+      "image": "/img/marque-samsung.webp"
+    },
+    {
+      "name": "ROLLER GRILL",
+      "image": "/img/marque-roller_grill_fr.webp"
+    },
+    {
+      "name": "SIRMAN",
+      "image": "/img/marque-sirman2.webp"
+    },
+    {
+      "name": "FRYMASTER",
+      "image": "/img/marque-fry2.webp"
+    },
+    {
+      "name": "ITV",
+      "image": "/img/marque-itv2.webp"
+    },
+    {
+      "name": "ADLER",
+      "image": "/img/marque-adler.webp"
+    },
+    {
+      "name": "Actif",
+      "image": "/img/marque-actif.webp"
+    },
+    {
+      "name": "ADANDE",
+      "image": "/img/marque-adande.webp"
+    },
+    {
+      "name": "AFI",
+      "image": "/img/marque-afi2.webp"
+    },
+    {
+      "name": "Afinox",
+      "image": "/img/marque-afinox.webp"
+    },
+    {
+      "name": "ahk",
+      "image": "/img/marque-ahk.webp"
+    },
+    {
+      "name": "Alaska",
+      "image": "/img/marque-alaska.webp"
+    },
+    {
+      "name": "Alco Controls",
+      "image": "/img/marque-alco-controls.webp"
+    },
+    {
+      "name": "ALDEGHERI FORNI",
+      "image": "/img/marque-aldegheri-forni.webp"
+    },
+    {
+      "name": "Amana",
+      "image": "/img/marque-amana.webp"
+    },
+    {
+      "name": "Alimat Tremblay",
+      "image": "/img/marque-alimat_tremblay.webp"
+    },
+    {
+      "name": "ANETS",
+      "image": "/img/marque-anets-logo.webp"
+    },
+    {
+      "name": "Angelo Po",
+      "image": "/img/marque-angelo-po.webp"
+    },
+    {
+      "name": "APW WYOTT",
+      "image": "/img/marque-apw2.webp"
+    },
+    {
+      "name": "Artofex",
+      "image": "/img/marque-artofex.webp"
+    },
+    {
+      "name": "Atia Industrie",
+      "image": "/img/marque-atia.webp"
+    },
+    {
+      "name": "ATOSA",
+      "image": "/img/marque-atosa.webp"
+    },
+    {
+      "name": "Autofrigor",
+      "image": "/img/marque-autofrigor.webp"
+    },
+    {
+      "name": "b3c",
+      "image": "/img/marque-b3c.webp"
+    },
+    {
+      "name": "Bag",
+      "image": "/img/marque-bag2.webp"
+    },
+    {
+      "name": "Bake Off Italiana",
+      "image": "/img/marque-bakeoff.webp"
+    },
+    {
+      "name": "BAKERY",
+      "image": "/img/marque-bakery-2.webp"
+    },
+    {
+      "name": "Bakon",
+      "image": "/img/marque-bakon.webp"
+    },
+    {
+      "name": "BEAR",
+      "image": "/img/marque-bear.webp"
+    },
+    {
+      "name": "Belshaw",
+      "image": "/img/marque-belshaw.webp"
+    },
+    {
+      "name": "BERTRAND",
+      "image": "/img/marque-bert.webp"
+    },
+    {
+      "name": "BLODGETT",
+      "image": "/img/marque-blodgett.webp"
+    },
+    {
+      "name": "BONNET",
+      "image": "/img/marque-bont2.webp"
+    },
+    {
+      "name": "Bravo",
+      "image": "/img/marque-bravo.webp"
+    },
+    {
+      "name": "BUNN",
+      "image": "/img/marque-bunn.webp"
+    },
+    {
+      "name": "CAMEC",
+      "image": "/img/marque-camec.webp"
+    },
+    {
+      "name": "CAPIC",
+      "image": "/img/marque-capic-3.webp"
+    },
+    {
+      "name": "Canol",
+      "image": "/img/marque-canol.webp"
+    },
+    {
+      "name": "Caplain",
+      "image": "/img/marque-caplain-machines-.webp"
+    },
+    {
+      "name": "CARPIGIANI",
+      "image": "/img/marque-car2.webp"
+    },
+    {
+      "name": "Casadio",
+      "image": "/img/marque-casadio.webp"
+    },
+    {
+      "name": "CaterChef",
+      "image": "/img/marque-caterchef.webp"
+    },
+    {
+      "name": "Cattabriga",
+      "image": "/img/marque-cattabriga.webp"
+    },
+    {
+      "name": "Chocoma",
+      "image": "/img/marque-chocoma.webp"
+    },
+    {
+      "name": "CHARVET",
+      "image": "/img/marque-charvet.webp"
+    },
+    {
+      "name": "Cliref",
+      "image": "/img/marque-cliref.webp"
+    },
+    {
+      "name": "Codimatel",
+      "image": "/img/marque-codimatel.webp"
+    },
+    {
+      "name": "COLDKIT",
+      "image": "/img/marque-cold22-k.webp"
+    },
+    {
+      "name": "CONTI",
+      "image": "/img/marque-cont2.webp"
+    },
+    {
+      "name": "Continental Forni",
+      "image": "/img/marque-conti2.webp"
+    },
+    {
+      "name": "Convotherm",
+      "image": "/img/marque-convotherm.webp"
+    },
+    {
+      "name": "Cool head Europe",
+      "image": "/img/marque-cool-head-europe.webp"
+    },
+    {
+      "name": "CORECO",
+      "image": "/img/marque-cor21.webp"
+    },
+    {
+      "name": "Cuenod",
+      "image": "/img/marque-cuenod.webp"
+    },
+    {
+      "name": "Dadaux",
+      "image": "/img/marque-dadaux.webp"
+    },
+    {
+      "name": "Danfoss",
+      "image": "/img/marque-danfoss.webp"
+    },
+    {
+      "name": "Debref",
+      "image": "/img/marque-debref.webp"
+    },
+    {
+      "name": "DAUB",
+      "image": "/img/marque-daub-logo.webp"
+    },
+    {
+      "name": "De Danieli",
+      "image": "/img/marque-dedanieli.webp"
+    },
+    {
+      "name": "DIAMOND",
+      "image": "/img/marque-diamond_2023.webp"
+    },
+    {
+      "name": "Dexion",
+      "image": "/img/marque-dexion.webp"
+    },
+    {
+      "name": "DIOSNA",
+      "image": "/img/marque-diosna.webp"
+    },
+    {
+      "name": "DOCRICUL",
+      "image": "/img/marque-docriluc.webp"
+    },
+    {
+      "name": "DIVERSO",
+      "image": "/img/marque-div2.webp"
+    },
+    {
+      "name": "Dorin",
+      "image": "/img/marque-dorin.webp"
+    },
+    {
+      "name": "Duke",
+      "image": "/img/marque-duke.webp"
+    },
+    {
+      "name": "Easyline",
+      "image": "/img/marque-fas2.webp"
+    },
+    {
+      "name": "ELECTROLUX",
+      "image": "/img/marque-electrolux.webp"
+    },
+    {
+      "name": "ELECTRO CALORIQUE",
+      "image": "/img/marque-electrocalorique.webp"
+    },
+    {
+      "name": "Embraco",
+      "image": "/img/marque-embraco-.webp"
+    },
+    {
+      "name": "Enodis",
+      "image": "/img/marque-enodis.webp"
+    },
+    {
+      "name": "EMGA",
+      "image": "/img/marque-emga-.webp"
+    },
+    {
+      "name": "ERATOS",
+      "image": "/img/marque-ert2.webp"
+    },
+    {
+      "name": "ESA CONSTRUCTEUR",
+      "image": "/img/marque-esa.webp"
+    },
+    {
+      "name": "ESCHER MIXERS",
+      "image": "/img/marque-escher_mixers.webp"
+    },
+    {
+      "name": "EUROFOURS",
+      "image": "/img/marque-eurf2.webp"
+    },
+    {
+      "name": "EUROGrill",
+      "image": "/img/marque-eurogrill.webp"
+    },
+    {
+      "name": "Fabbri Group",
+      "image": "/img/marque-fabbrigroup.webp"
+    },
+    {
+      "name": "Eurolabo",
+      "image": "/img/marque-eurolabo.webp"
+    },
+    {
+      "name": "FABEN",
+      "image": "/img/marque-faben2.webp"
+    },
+    {
+      "name": "Fagor",
+      "image": "/img/marque-fagor.webp"
+    },
+    {
+      "name": "FBM",
+      "image": "/img/marque-fbm.webp"
+    },
+    {
+      "name": "FIMAK",
+      "image": "/img/marque-fimak-logo.webp"
+    },
+    {
+      "name": "Feuma",
+      "image": "/img/marque-feuma.webp"
+    },
+    {
+      "name": "FIMAR",
+      "image": "/img/marque-logos-fimar.webp"
+    },
+    {
+      "name": "Flamemax",
+      "image": "/img/marque-flamemax.webp"
+    },
+    {
+      "name": "FIORINI",
+      "image": "/img/marque-fio2.webp"
+    },
+    {
+      "name": "Fortuna",
+      "image": "/img/marque-fortuna.webp"
+    },
+    {
+      "name": "FOSTER",
+      "image": "/img/marque-foster.webp"
+    },
+    {
+      "name": "FRANKE",
+      "image": "/img/marque-franke.webp"
+    },
+    {
+      "name": "FREY MASCHINENBAU",
+      "image": "/img/marque-frey.webp"
+    },
+    {
+      "name": "Frifri",
+      "image": "/img/marque-frifri.webp"
+    },
+    {
+      "name": "Friginox",
+      "image": "/img/marque-friginox.webp"
+    },
+    {
+      "name": "Frigorex",
+      "image": "/img/marque-frigorex.webp"
+    },
+    {
+      "name": "Frigomec",
+      "image": "/img/marque-frigomec.webp"
+    },
+    {
+      "name": "Frigostar",
+      "image": "/img/marque-frigostar.webp"
+    },
+    {
+      "name": "Fri-Jado",
+      "image": "/img/marque-fri-jado.webp"
+    },
+    {
+      "name": "Frima",
+      "image": "/img/marque-frima.webp"
+    },
+    {
+      "name": "Fringand",
+      "image": "/img/marque-fringand.webp"
+    },
+    {
+      "name": "FUTURMAT",
+      "image": "/img/marque-futurmat-.webp"
+    },
+    {
+      "name": "Froid Seicar",
+      "image": "/img/marque-froid-seicar.webp"
+    },
+    {
+      "name": "Garandi",
+      "image": "/img/marque-garandi.webp"
+    },
+    {
+      "name": "GAGGIA",
+      "image": "/img/marque-gaggia-.webp"
+    },
+    {
+      "name": "GAM",
+      "image": "/img/marque-gam.webp"
+    },
+    {
+      "name": "GARLAND",
+      "image": "/img/marque-garland.webp"
+    },
+    {
+      "name": "GEMM",
+      "image": "/img/marque-gemm.webp"
+    },
+    {
+      "name": "GGF",
+      "image": "/img/marque-ggf.webp"
+    },
+    {
+      "name": "GLORY",
+      "image": "/img/marque-glory.webp"
+    },
+    {
+      "name": "GIORIK",
+      "image": "/img/marque-giorik.webp"
+    },
+    {
+      "name": "Grandimpianti",
+      "image": "/img/marque-gran2.webp"
+    },
+    {
+      "name": "HAMILTON BEACH",
+      "image": "/img/marque-hamilton-beach.webp"
+    },
+    {
+      "name": "GRESILVA",
+      "image": "/img/marque-gresilva.webp"
+    },
+    {
+      "name": "Güntner",
+      "image": "/img/marque-guntner.webp"
+    },
+    {
+      "name": "Haug",
+      "image": "/img/marque-haug.webp"
+    },
+    {
+      "name": "Handtmann",
+      "image": "/img/marque-handtmann.webp"
+    },
+    {
+      "name": "HEFELE",
+      "image": "/img/marque-hefele_by_bb.webp"
+    },
+    {
+      "name": "Hengel",
+      "image": "/img/marque-hengel.webp"
+    },
+    {
+      "name": "HEIN",
+      "image": "/img/marque-hei2.webp"
+    },
+    {
+      "name": "HENNY PENNY",
+      "image": "/img/marque-henp2.webp"
+    },
+    {
+      "name": "HOBART",
+      "image": "/img/marque-hobart.webp"
+    },
+    {
+      "name": "Iberna",
+      "image": "/img/marque-iberna.webp"
+    },
+    {
+      "name": "Iceteam",
+      "image": "/img/marque-ice1927.webp"
+    },
+    {
+      "name": "Ideo Tecnica",
+      "image": "/img/marque-ideotecnica.webp"
+    },
+    {
+      "name": "IDM",
+      "image": "/img/marque-idm2.webp"
+    },
+    {
+      "name": "ILSA",
+      "image": "/img/marque-ilsa.webp"
+    },
+    {
+      "name": "Imesa",
+      "image": "/img/marque-imc2.webp"
+    },
+    {
+      "name": "IMPERIAL INTERNATIONAL",
+      "image": "/img/marque-imperial2.webp"
+    },
+    {
+      "name": "Imperia & Monferrina",
+      "image": "/img/marque-imperia-monferrina.webp"
+    },
+    {
+      "name": "INFRICO",
+      "image": "/img/marque-infrico.webp"
+    },
+    {
+      "name": "IPSO",
+      "image": "/img/marque-ipso.webp"
+    },
+    {
+      "name": "ISA",
+      "image": "/img/marque-isa2.webp"
+    },
+    {
+      "name": "Isernhäger",
+      "image": "/img/marque-isernha-ger.webp"
+    },
+    {
+      "name": "Isobar",
+      "image": "/img/marque-isobar.webp"
+    },
+    {
+      "name": "Isotech",
+      "image": "/img/marque-isotech.webp"
+    },
+    {
+      "name": "ITALFORNI",
+      "image": "/img/marque-italforni.webp"
+    },
+    {
+      "name": "Italbakery",
+      "image": "/img/marque-italbakery-jpg.webp"
+    },
+    {
+      "name": "Iveco",
+      "image": "/img/marque-iveco.webp"
+    },
+    {
+      "name": "Izzo Forni",
+      "image": "/img/marque-izzo-forni.webp"
+    },
+    {
+      "name": "Jeros",
+      "image": "/img/marque-jeros.webp"
+    },
+    {
+      "name": "JKS",
+      "image": "/img/marque-jks.webp"
+    },
+    {
+      "name": "kalmeijer",
+      "image": "/img/marque-kalmeijer.webp"
+    },
+    {
+      "name": "Koenig",
+      "image": "/img/marque-koenig.webp"
+    },
+    {
+      "name": "KEMPLEX",
+      "image": "/img/marque-kemp2.webp"
+    },
+    {
+      "name": "kohler Sdmo",
+      "image": "/img/marque-kohs2.webp"
+    },
+    {
+      "name": "Koma",
+      "image": "/img/marque-koma.webp"
+    },
+    {
+      "name": "Kromschröder",
+      "image": "/img/marque-kromschroder.webp"
+    },
+    {
+      "name": "KRUMBEIN",
+      "image": "/img/marque-krumbein.webp"
+    },
+    {
+      "name": "LAV’INOX",
+      "image": "/img/marque-lavinox.webp"
+    },
+    {
+      "name": "L2G",
+      "image": "/img/marque-l2g2.webp"
+    },
+    {
+      "name": "LE BRETON",
+      "image": "/img/marque-le_breton_logo.webp"
+    },
+    {
+      "name": "Lincat",
+      "image": "/img/marque-lincat.webp"
+    },
+    {
+      "name": "Leroy Somer",
+      "image": "/img/marque-leroy-somer.webp"
+    },
+    {
+      "name": "LIEBHERR",
+      "image": "/img/marque-lieb2.webp"
+    },
+    {
+      "name": "LINCOLN",
+      "image": "/img/marque-lincoln-.webp"
+    },
+    {
+      "name": "LOGIUDICE FORNI",
+      "image": "/img/marque-logo-logiudice.webp"
+    },
+    {
+      "name": "Lorapack",
+      "image": "/img/marque-lorapack.webp"
+    },
+    {
+      "name": "MAGIKITCH'N",
+      "image": "/img/marque-magickitchen.webp"
+    },
+    {
+      "name": "MAJA",
+      "image": "/img/marque-maja2.webp"
+    },
+    {
+      "name": "MAP",
+      "image": "/img/marque-map.webp"
+    },
+    {
+      "name": "MAPANVA",
+      "image": "/img/marque-mapa2.webp"
+    },
+    {
+      "name": "Marana Forni",
+      "image": "/img/marque-marana_forni.webp"
+    },
+    {
+      "name": "MAXIMA",
+      "image": "/img/marque-maxima.webp"
+    },
+    {
+      "name": "MCM",
+      "image": "/img/marque-mcm-3.webp"
+    },
+    {
+      "name": "MAXIMO",
+      "image": "/img/marque-maximo.webp"
+    },
+    {
+      "name": "MEMAK",
+      "image": "/img/marque-memak_logo.webp"
+    },
+    {
+      "name": "MECNOSUD",
+      "image": "/img/marque-mecnosud.webp"
+    },
+    {
+      "name": "Meiko",
+      "image": "/img/marque-meiko.webp"
+    },
+    {
+      "name": "MENUMASTER COMMERCIAL",
+      "image": "/img/marque-menumaster_2023.webp"
+    },
+    {
+      "name": "MERAND",
+      "image": "/img/marque-meran2.webp"
+    },
+    {
+      "name": "MERCATUS",
+      "image": "/img/marque-merc2.webp"
+    },
+    {
+      "name": "Miele",
+      "image": "/img/marque-miele.webp"
+    },
+    {
+      "name": "Metos",
+      "image": "/img/marque-metos.webp"
+    },
+    {
+      "name": "MIDDLEBY MARSHALL",
+      "image": "/img/marque-midm2.webp"
+    },
+    {
+      "name": "MIMAC",
+      "image": "/img/marque-mim2.webp"
+    },
+    {
+      "name": "MIRROR",
+      "image": "/img/marque-mir2.webp"
+    },
+    {
+      "name": "MINIPAN",
+      "image": "/img/marque-minipan.webp"
+    },
+    {
+      "name": "Miwe",
+      "image": "/img/marque-miw2.webp"
+    },
+    {
+      "name": "Modèle d'exposition",
+      "image": "/img/marque-modeledexpo.webp"
+    },
+    {
+      "name": "Modular",
+      "image": "/img/marque-modu2.webp"
+    },
+    {
+      "name": "Mono",
+      "image": "/img/marque-mono.webp"
+    },
+    {
+      "name": "MONDIAL FORNI",
+      "image": "/img/marque-mond2.webp"
+    },
+    {
+      "name": "MO-EL",
+      "image": "/img/marque-mo-el.webp"
+    },
+    {
+      "name": "MORELLO FORNI",
+      "image": "/img/marque-morel2.webp"
+    },
+    {
+      "name": "MULLER",
+      "image": "/img/marque-muller_.webp"
+    },
+    {
+      "name": "MORETTI FORNI",
+      "image": "/img/marque-mor2.webp"
+    },
+    {
+      "name": "Mussana",
+      "image": "/img/marque-muss2.webp"
+    },
+    {
+      "name": "My Vitaminbar",
+      "image": "/img/marque-my-vitamin-bar.webp"
+    },
+    {
+      "name": "NAYATI",
+      "image": "/img/marque-nayati2.webp"
+    },
+    {
+      "name": "Necta",
+      "image": "/img/marque-nect2.webp"
+    },
+    {
+      "name": "Neon Street",
+      "image": "/img/marque-neon.webp"
+    },
+    {
+      "name": "NIECO",
+      "image": "/img/marque-nieco.webp"
+    },
+    {
+      "name": "Occasion",
+      "image": "/img/marque-occ-rec.webp"
+    },
+    {
+      "name": "Ohaus",
+      "image": "/img/marque-ohaus.webp"
+    },
+    {
+      "name": "OEM",
+      "image": "/img/marque-oem.webp"
+    },
+    {
+      "name": "OLITREM",
+      "image": "/img/marque-olitrem_logo.webp"
+    },
+    {
+      "name": "PANEM",
+      "image": "/img/marque-panem.webp"
+    },
+    {
+      "name": "PANIMATIC",
+      "image": "/img/marque-3-panimatic_livraison-gratuite.webp"
+    },
+    {
+      "name": "PANIRECORD",
+      "image": "/img/marque-panirecord1.webp"
+    },
+    {
+      "name": "PANSYSTEM",
+      "image": "/img/marque-pans2.webp"
+    },
+    {
+      "name": "Peerless",
+      "image": "/img/marque-peerless.webp"
+    },
+    {
+      "name": "PAVONI",
+      "image": "/img/marque-pav2.webp"
+    },
+    {
+      "name": "PITCO",
+      "image": "/img/marque-pit2.webp"
+    },
+    {
+      "name": "Pitec",
+      "image": "/img/marque-pitec.webp"
+    },
+    {
+      "name": "PizzeriaAccessori",
+      "image": "/img/marque-pizzeriaaccessori.webp"
+    },
+    {
+      "name": "Pneumatech",
+      "image": "/img/marque-pneumatech.webp"
+    },
+    {
+      "name": "POLIN",
+      "image": "/img/marque-pol2.webp"
+    },
+    {
+      "name": "PRINCE CASTLE",
+      "image": "/img/marque-prince2.webp"
+    },
+    {
+      "name": "POTIS",
+      "image": "/img/marque-pot2.webp"
+    },
+    {
+      "name": "PV LABO CONCEPT",
+      "image": "/img/marque-pvl2.webp"
+    },
+    {
+      "name": "RATIONAL",
+      "image": "/img/marque-ratio2.webp"
+    },
+    {
+      "name": "PROMO",
+      "image": "/img/marque-promotion.webp"
+    },
+    {
+      "name": "REDFOX",
+      "image": "/img/marque-redfox.webp"
+    },
+    {
+      "name": "REAL FORNI",
+      "image": "/img/marque-real2.webp"
+    },
+    {
+      "name": "RCM",
+      "image": "/img/marque-rcm.webp"
+    },
+    {
+      "name": "Rehlko",
+      "image": "/img/marque-rehlko.webp"
+    },
+    {
+      "name": "RestoConcept",
+      "image": "/img/marque-logo-restoconcept.webp"
+    },
+    {
+      "name": "RESTO ITALIA",
+      "image": "/img/marque-resto2.webp"
+    },
+    {
+      "name": "REX",
+      "image": "/img/marque-rex-technologie.webp"
+    },
+    {
+      "name": "Riehle",
+      "image": "/img/marque-riehle.webp"
+    },
+    {
+      "name": "Riello",
+      "image": "/img/marque-rie2.webp"
+    },
+    {
+      "name": "RIVACOLD",
+      "image": "/img/marque-rivacold-logo.webp"
+    },
+    {
+      "name": "Rinaldi Superform",
+      "image": "/img/marque-rinaldi-superforni.webp"
+    },
+    {
+      "name": "ROBOT-COUPE",
+      "image": "/img/marque-robot-coupe.webp"
+    },
+    {
+      "name": "Rolma-sa",
+      "image": "/img/marque-rolma-sa.webp"
+    },
+    {
+      "name": "Rollmatic",
+      "image": "/img/marque-rollmatic.webp"
+    },
+    {
+      "name": "RONDO DOGE",
+      "image": "/img/marque-rondo.webp"
+    },
+    {
+      "name": "ROYAL",
+      "image": "/img/marque-royal-logo.webp"
+    },
+    {
+      "name": "ROUNDUP",
+      "image": "/img/marque-roundup.webp"
+    },
+    {
+      "name": "Salco",
+      "image": "/img/marque-salco.webp"
+    },
+    {
+      "name": "SABROE",
+      "image": "/img/marque-sabroe.webp"
+    },
+    {
+      "name": "SALVA",
+      "image": "/img/marque-salv2.webp"
+    },
+    {
+      "name": "Sancassiano",
+      "image": "/img/marque-sancassiano.webp"
+    },
+    {
+      "name": "SANTOS",
+      "image": "/img/marque-santa2.webp"
+    },
+    {
+      "name": "SARO",
+      "image": "/img/marque-sar2.webp"
+    },
+    {
+      "name": "SASA",
+      "image": "/img/marque-sas2.webp"
+    },
+    {
+      "name": "SAYL",
+      "image": "/img/marque-say2.webp"
+    },
+    {
+      "name": "SCAIOLA",
+      "image": "/img/marque-scaiola-.webp"
+    },
+    {
+      "name": "SCOTSMAN",
+      "image": "/img/marque-scotsman.webp"
+    },
+    {
+      "name": "schmersal",
+      "image": "/img/marque-schmersal.webp"
+    },
+    {
+      "name": "SEEWER RONDO",
+      "image": "/img/marque-seewer_rondo.webp"
+    },
+    {
+      "name": "Seicar",
+      "image": "/img/marque-seicar.webp"
+    },
+    {
+      "name": "SEDA",
+      "image": "/img/marque-seda.webp"
+    },
+    {
+      "name": "SER GAS",
+      "image": "/img/marque-ser2.webp"
+    },
+    {
+      "name": "SEMPA",
+      "image": "/img/marque-sempa.webp"
+    },
+    {
+      "name": "senoven",
+      "image": "/img/marque-sen2.webp"
+    },
+    {
+      "name": "SFERE Emballage",
+      "image": "/img/marque-sfere-emballage.webp"
+    },
+    {
+      "name": "Shaan Tandoori",
+      "image": "/img/marque-shaan.webp"
+    },
+    {
+      "name": "Shick Esteve",
+      "image": "/img/marque-esteve.webp"
+    },
+    {
+      "name": "SILKO",
+      "image": "/img/marque-silko.webp"
+    },
+    {
+      "name": "SIMAG",
+      "image": "/img/marque-simag.webp"
+    },
+    {
+      "name": "SOFRACA",
+      "image": "/img/marque-sofraca.webp"
+    },
+    {
+      "name": "SOFINOR",
+      "image": "/img/marque-sofinor.webp"
+    },
+    {
+      "name": "Sorema",
+      "image": "/img/marque-sor2.webp"
+    },
+    {
+      "name": "Subal",
+      "image": "/img/marque-subal.webp"
+    },
+    {
+      "name": "Spiral France",
+      "image": "/img/marque-spiral-france.webp"
+    },
+    {
+      "name": "TANDIR",
+      "image": "/img/marque-tand2.webp"
+    },
+    {
+      "name": "TAGLIAVINI",
+      "image": "/img/marque-tag2.webp"
+    },
+    {
+      "name": "TECHFROST",
+      "image": "/img/marque-techfrost.webp"
+    },
+    {
+      "name": "TAYLOR",
+      "image": "/img/marque-tay2.webp"
+    },
+    {
+      "name": "Technitalia",
+      "image": "/img/marque-technitalia.webp"
+    },
+    {
+      "name": "Technogel",
+      "image": "/img/marque-technogel.webp"
+    },
+    {
+      "name": "TEFCOLD",
+      "image": "/img/marque-tefcold.webp"
+    },
+    {
+      "name": "Tecnodom",
+      "image": "/img/marque-tcd2.webp"
+    },
+    {
+      "name": "Telme",
+      "image": "/img/marque-telme.webp"
+    },
+    {
+      "name": "TIBILETTI",
+      "image": "/img/marque-nouveau_logo_tibiletti.webp"
+    },
+    {
+      "name": "TEKNO EQUIPMENT",
+      "image": "/img/marque-tekno-equipement.webp"
+    },
+    {
+      "name": "TIMBER",
+      "image": "/img/marque-tim2.webp"
+    },
+    {
+      "name": "TORRENTS",
+      "image": "/img/marque-torrents.webp"
+    },
+    {
+      "name": "TOYOTA",
+      "image": "/img/marque-toyota.webp"
+    },
+    {
+      "name": "TPM ITALIA",
+      "image": "/img/marque-tpm_italia.webp"
+    },
+    {
+      "name": "Treif",
+      "image": "/img/marque-treif.webp"
+    },
+    {
+      "name": "TURBOCHEF",
+      "image": "/img/marque-turb2.webp"
+    },
+    {
+      "name": "Turri",
+      "image": "/img/marque-turri.webp"
+    },
+    {
+      "name": "US PRESTIGE",
+      "image": "/img/marque-pres2.webp"
+    },
+    {
+      "name": "VALORIANI",
+      "image": "/img/marque-val2.webp"
+    },
+    {
+      "name": "Varlet Machines",
+      "image": "/img/marque-varlet-machines.webp"
+    },
+    {
+      "name": "VENARRO",
+      "image": "/img/marque-venarro-1.webp"
+    },
+    {
+      "name": "VENIX",
+      "image": "/img/marque-venix.webp"
+    },
+    {
+      "name": "VITELLA",
+      "image": "/img/marque-vit2.webp"
+    },
+    {
+      "name": "VIRTUS",
+      "image": "/img/marque-virtus.webp"
+    },
+    {
+      "name": "VITO",
+      "image": "/img/marque-vito-logo.webp"
+    },
+    {
+      "name": "VIZU",
+      "image": "/img/marque-viz2.webp"
+    },
+    {
+      "name": "VOLLRATH",
+      "image": "/img/marque-voll2.webp"
+    },
+    {
+      "name": "Wachtel",
+      "image": "/img/marque-wachtel_logo.webp"
+    },
+    {
+      "name": "Weishaupt",
+      "image": "/img/marque-weishaupt.webp"
+    },
+    {
+      "name": "Werner",
+      "image": "/img/marque-werner.webp"
+    },
+    {
+      "name": "Winterhalter",
+      "image": "/img/marque-winterhalter.webp"
+    },
+    {
+      "name": "Winkler",
+      "image": "/img/marque-winkler_logo.webp"
+    },
+    {
+      "name": "Wismer",
+      "image": "/img/marque-wismer.webp"
+    },
+    {
+      "name": "WSB",
+      "image": "/img/marque-wsb_logo.webp"
+    },
+    {
+      "name": "XLT",
+      "image": "/img/marque-xltn.webp"
+    },
+    {
+      "name": "ZANOLLI",
+      "image": "/img/marque-zanolli-logo.webp"
+    },
+    {
+      "name": "ZEPHYR",
+      "image": "/img/marque-zephyr.webp"
+    },
+    {
+      "name": "ZOIN refrigeration",
+      "image": "/img/marque-zoin.webp"
+    },
+    {
+      "name": "RM GASTRO",
+      "image": "/img/marque-rm2.webp"
+    },
+    {
+      "name": "GURDEN",
+      "image": "/img/marque-gurden.webp"
+    },
+    {
+      "name": "ZUMOVAL",
+      "image": "/img/marque-zum2.webp"
+    },
+    {
+      "name": "FRIULCO",
+      "image": "/img/marque-fri.webp"
+    },
+    {
+      "name": "ASTORIA BY SAN MARINO",
+      "image": "/img/marque-as2.webp"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Notre entreprise",
+      "url": "https://www.restoconcept.com/notre-entreprise/v102.aspx"
+    },
+    {
+      "title": "Conditions générales de vente",
+      "url": "https://www.restoconcept.com/conditions-generales-de-ventes/v2.aspx"
+    },
+    {
+      "title": "Modes de paiement",
+      "url": "https://www.restoconcept.com/modes-de-paiement/v81.aspx"
+    },
+    {
+      "title": "Confidentialité",
+      "url": "https://www.restoconcept.com/confidentialite/v5.aspx"
+    },
+    {
+      "title": "Reprise de matériel",
+      "url": "https://www.restoconcept.com/reprise-de-materiel-chr-d-occasion/v92.aspx"
+    },
+    {
+      "title": "Service après-vente",
+      "url": "https://www.restoconcept.com/service-apres-vente/v43.aspx"
+    },
+    {
+      "title": "Livraison",
+      "url": "https://www.restoconcept.com/livraison/v3.aspx"
+    },
+    {
+      "title": "Prix des conteneurs export",
+      "url": "https://www.restoconcept.com/prix-des-container-special-export/v73.aspx"
+    },
+    {
+      "title": "Litiges de transport",
+      "url": "https://www.restoconcept.com/courrier-litiges-transports/v52.aspx"
+    },
+    {
+      "title": "Installation",
+      "url": "https://www.restoconcept.com/installation/v78.aspx"
+    },
+    {
+      "title": "Leasing",
+      "url": "https://www.restoconcept.com/leasing/v76.aspx"
+    },
+    {
+      "title": "Contrat de confiance",
+      "url": "https://www.restoconcept.com/contrat-de-confiance/v87.aspx"
+    },
+    {
+      "title": "Viva Wallet MobilePay",
+      "url": "https://www.restoconcept.com/viva-wallet-mobilepay/v82.aspx"
+    },
+    {
+      "title": "Contrat de dépôt-vente",
+      "url": "https://www.restoconcept.com/contrat-de-depot-vente/v113.aspx"
+    },
+    {
+      "title": "FAQ & Conseils : Bien Choisir Votre Matériel CHR",
+      "url": "https://www.restoconcept.com/faq-et-conseils-bien-choisir-votre-materiel-chr/v101.aspx"
+    },
+    {
+      "title": "Subventions CARSAT",
+      "url": "https://www.restoconcept.com/subventions-carsat/v107.aspx"
+    }
+  ]
+}

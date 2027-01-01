@@ -1,0 +1,91 @@
+// Builds the site on a copy of the seed data, starts it and checks it from outside.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const PORT = 4173;
+const base = `http://127.0.0.1:${PORT}`;
+const DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'restoconcept-'));
+const seed = JSON.parse(fs.readFileSync('seed.json', 'utf8'));
+// SUPABASE_URL is emptied on purpose: never the real database. Same for the OpenAI key: no paid call.
+const env = { ...process.env, DATA_DIR, NEXT_DIST: '.next-test', ADMIN_PASSWORD: 'test-password', SUPABASE_URL: '', OPENAI_API_KEY: '' };
+const next = ['node_modules/next/dist/bin/next'];
+let server;
+
+before(async () => {
+  fs.writeFileSync(path.join(DATA_DIR, 'store.json'), JSON.stringify({ ...seed, quotes: [] }));
+  execFileSync(process.execPath, [...next, 'build'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
+  server = spawn(process.execPath, [...next, 'start', '-p', PORT], { env, stdio: ['ignore', 'ignore', 'inherit'] });
+  for (let i = 0; i < 100; i++) { if (await fetch(base).then(() => true, () => false)) return; await new Promise((ok) => setTimeout(ok, 200)); }
+  throw new Error('The site did not start.');
+});
+after(() => { server?.kill(); fs.rmSync(DATA_DIR, { recursive: true }); });
+
+const call = (method, url, data, cookie = '') => fetch(base + url, { method, headers: { cookie }, body: data && JSON.stringify(data) });
+const get = (url) => fetch(base + url, { redirect: 'manual' });
+
+test('search engines get full pages, old addresses and no test domain', async () => {
+  const cat = seed.categories.find((c) => c.id === 'froid');
+  const html = await (await get(cat.path)).text();
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.restoconcept\.com\/froid\/c232\.aspx"/);
+  for (const p of seed.products.filter((p) => p.category === 'froid')) assert.ok(html.includes(`href="/produit/${p.id}"`), p.id);
+  assert.equal((await get(cat.path)).headers.get('x-robots-tag'), 'noindex');
+  const old = await get('/scie-a-os-professionnelle/c248.aspx');
+  assert.equal(old.status, 308);
+  assert.equal(old.headers.get('location'), '/boucherie-charcuterie/c226.aspx');
+  for (const url of ['/nowhere', '/produit/nope', '/a/b/c']) assert.equal((await get(url)).status, 404, url);
+  const urls = [...(await (await get('/sitemap.xml')).text()).matchAll(/<loc>https:\/\/www\.restoconcept\.com([^<]*)/g)].map((m) => m[1]);
+  assert.equal(new Set(urls).size, 1 + seed.categories.length + seed.products.length + 2);
+  const titles = new Set();
+  for (const u of urls) {
+    const r = await get(u);
+    const page = await r.text();
+    assert.equal(r.status, 200, u);
+    assert.equal(page.match(/<h1/g)?.length, 1, u);
+    for (const m of page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
+    titles.add(/<title>(.*?)<\/title>/.exec(page)[1]);
+  }
+  assert.equal(titles.size, urls.length, 'every page has its own title');
+});
+
+test('admin, quotes and private data', async () => {
+  for (const [method, url] of [['GET', 'store'], ['PUT', 'store'], ['POST', 'quote'], ['POST', 'upload'], ['POST', 'chat'], ['POST', 'logout']]) assert.equal((await call(method, `/api/admin/${url}`, method === 'GET' ? null : {})).status, 401, url);
+  assert.equal((await call('GET', '/api/admin/store', null, `sid=${Date.now() + 1e6}.forged`)).status, 401);
+  assert.equal((await call('POST', '/api/login', { password: 'wrong' })).status, 401);
+  const cookie = (await call('POST', '/api/login', { password: 'test-password' })).headers.get('set-cookie').split(';')[0];
+  const admin = async () => (await call('GET', '/api/admin/store', null, cookie)).json();
+  const put = async (s) => (await call('PUT', '/api/admin/store', s, cookie)).status;
+
+  assert.equal((await call('POST', '/api/quotes', { name: 'A', items: [], message: 'x' })).status, 400);
+  assert.equal((await call('POST', '/api/quotes', { name: 'Client Secret', phone: '1', agency: 'Tunisie', items: [{ id: seed.products[0].id, qty: -4 }, { id: 'nope', qty: 1 }] })).status, 200);
+  const s = await admin();
+  assert.equal(s.quotes[0].agency, 'Tunisie');
+  assert.deepEqual(s.quotes[0].items.map((i) => i.qty), [1]);
+
+  // Assistant settings saved by the former version become lists, and its stock instructions are dropped.
+  assert.equal(s.chatbot.suggestions.length, 3);
+  assert.equal(s.chatbot.instructions, '');
+
+  s.site.brand = '</script><script>alert(1)</script>';
+  s.chatbot.instructions = 'Marge secrète 30 %';
+  s.chatbot.faq = [{ q: 'Livraison ?', a: 'Réponse interne' }, { q: '', a: '' }];
+  assert.equal(await put({ ...s, quotes: [] }), 200);
+  const html = await (await call('GET', '/')).text();
+  assert.ok(html.includes('alert(1)'), 'a save shows at once');
+  for (const secret of ['<script>alert', 'Client Secret', 'Marge secrète', 'Réponse interne']) assert.ok(!html.includes(secret), secret);
+  const again = await admin();
+  assert.equal(again.quotes.length, 1);
+  assert.equal(again.chatbot.faq.length, 1);
+
+  const { id } = s.quotes[0];
+  assert.equal((await (await call('POST', '/api/admin/quote', { id, done: true }, cookie)).json()).quotes[0].done, true);
+  assert.equal((await call('POST', '/api/admin/quote', { id: 'x', remove: true }, cookie)).status, 400);
+
+  for (const b of s.brands.filter((b) => b.image)) assert.ok(fs.existsSync(`public${b.image}`), b.name);
+  for (const p of s.products.filter((p) => p.image)) assert.ok(fs.existsSync(`public${p.image}`), p.name);
+  const broken = { colour: (x) => { x.site.mainColor = 'red;}'; }, link: (x) => { x.pages[0].url = 'javascript:alert(1)'; }, position: (x) => { x.agencies[0].lat = 'north'; }, category: (x) => { x.products[0].category = 'missing'; }, image: (x) => { x.products[0].image = 'javascript:alert(1)'; }, tone: (x) => { x.chatbot.tone = 'constructor'; }, limit: (x) => { x.chatbot.dailyLimit = null; } };
+  for (const [name, spoil] of Object.entries(broken)) { const copy = structuredClone(s); spoil(copy); assert.equal(await put(copy), 400, name); }
+});
