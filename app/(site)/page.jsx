@@ -14,6 +14,7 @@ export default async function Home() {
   const [{ site, categories, services, advice = [], brands, agencies, chosen }, found] = await Promise.all([getStore(), findProducts({ sort: 'promo', size: 100 })]);
   // One per category, or the sizes of a single product fill the page.
   const deals = { total: found.total, items: [...new Map(found.items.toReversed().map((p) => [p.category, p])).values()].toReversed() };
+  const half = Math.ceil(advice.length / 2);
   const freight = categories.find((c) => c.id === 'maritime');
   const lead = chosen[site.featured] || deals.items[8];
   const spot = chosen[site.spotlight] || deals.items[9];
@@ -30,7 +31,7 @@ export default async function Home() {
     <Kit />
     {deals.items.length > 0 && <section className="wrap block" aria-labelledby="deals-title"><h2 id="deals-title">Bonnes affaires</h2><div id="products">{deals.items.slice(0, 8).map((p) => <Card key={p.id} product={p} />)}</div><A className="btn more" href={SEARCH}>Voir les {deals.total.toLocaleString('fr-FR')} produits</A></section>}
     {brands.length > 0 && <section className="wrap block" aria-labelledby="brands-title"><h2 id="brands-title">Sélection de nos marques</h2><Brands brands={brands.slice(0, 24)} /><A className="btn more" href={BRANDS}>Voir les {brands.length} marques</A></section>}
-    {advice.length > 0 && <section className="wrap block" aria-labelledby="advice-title"><h2 id="advice-title">Bien choisir votre matériel</h2><div id="advice">{advice.map((a) => <div key={a.title}><h3>{glue(a.title)}</h3><p>{a.text}</p></div>)}</div></section>}
+    {advice.length > 0 && <section className="wrap block" aria-labelledby="advice-title"><h2 id="advice-title">Bien choisir votre matériel</h2><div id="advice">{[advice.slice(0, half), advice.slice(half)].map((column, i) => <div key={i}>{column.map((a) => <details key={a.title} name="advice"><summary><h3>{glue(a.title)}</h3></summary><p>{a.text}</p></details>)}</div>)}</div></section>}
     {agencies.length > 0 && <section className="wrap block" id="agencies-box" aria-labelledby="agencies-title"><h2 id="agencies-title">Nos agences</h2><Agencies /></section>}
   </>;
 }

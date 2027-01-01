@@ -59,7 +59,7 @@ test('search engines get full pages, old addresses and no test domain', async ()
 
 test('home page has its advice text and describes every picture', async () => {
   const html = await (await get('/')).text();
-  for (const a of seed.advice) assert.ok(html.replaceAll('\u00a0', ' ').includes(a.title), a.title);
+  for (const a of seed.advice) for (const s of [a.title, a.text]) assert.ok(html.replaceAll('\u00a0', ' ').includes(s), s);
   assert.doesNotMatch(html, /<img[^>]* alt=""/);
 });
 
